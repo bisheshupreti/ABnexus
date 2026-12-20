@@ -1,0 +1,13 @@
+backend/config/local.php
+backend/storage/*
+!backend/storage/.gitkeep
+runner/.env
+node_modules/
+*.log
+.vscode/
+.idea/
+Thumbs.db
+*.zip
+*.bak
+ABnexus-backup*/
+abnexus-export*.sql

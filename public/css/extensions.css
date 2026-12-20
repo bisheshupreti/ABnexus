@@ -1,0 +1,1115 @@
+/* =========================================================
+   ABNEXUS — EXTENSIONS.CSS
+   Version 1.0
+   Shared components, Admin studio, About page and responsive
+   refinements.
+
+   Design:
+   Navy + Teal
+   Optimized selectors
+   Responsive layouts
+   Accessible focus states
+========================================================= */
+
+/* =========================================================
+   1. SHARED VERSION & FOOTER
+========================================================= */
+
+.version-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0 15px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.version-line a {
+  font-weight: 650;
+}
+
+.app-footer .footer-about {
+  color: var(--primary);
+}
+
+/* =========================================================
+   2. STUDIO HERO
+========================================================= */
+
+.studio-hero {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(120deg, #084d48, #172f50);
+  color: #fff;
+  padding: 32px;
+  margin-bottom: 24px;
+  border-radius: 18px;
+}
+
+.studio-hero h1 {
+  max-width: 650px;
+  font-size: 33px;
+}
+
+.studio-hero p {
+  color: #c4ded7;
+}
+
+.studio-hero .eyebrow {
+  color: #a8dacb;
+}
+
+.studio-hero .btn {
+  flex: none;
+  color: #084d48;
+  background: #fff;
+  border-color: #fff;
+}
+
+/* =========================================================
+   3. ADMIN DASHBOARD
+========================================================= */
+
+.admin-stats .stat {
+  border-top: 3px solid #d8e9e3;
+}
+
+.admin-stats .stat:first-child {
+  border-top-color: #087e76;
+}
+
+/* =========================================================
+   4. CATALOGUE FILTERS
+========================================================= */
+
+.catalogue-filters {
+  display: flex;
+  align-items: end;
+  gap: 18px;
+  margin: 18px 0;
+}
+
+.catalogue-filters label {
+  min-width: 170px;
+  margin: 0;
+}
+
+.catalogue-filters p {
+  margin: 0 0 10px auto;
+}
+
+/* =========================================================
+   5. EDITOR SUMMARY
+========================================================= */
+
+.editor-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin: -8px 0 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.editor-summary #save-state {
+  margin-left: auto;
+  color: #087e76;
+}
+
+.editor-summary #save-state.is-dirty {
+  color: #96551b;
+}
+
+/* =========================================================
+   6. EDITOR TABS & SAVE BAR
+========================================================= */
+
+.editor-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  padding: 12px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.editor-save-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 16;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  border-color: #a5cabe;
+  box-shadow: 0 8px 35px #172f5025;
+}
+
+.editor-save-bar p {
+  margin: 3px 0 0;
+}
+
+.editor-save-bar .form-error {
+  max-width: 500px;
+}
+
+/* =========================================================
+   7. MATH HELP
+========================================================= */
+
+.math-help {
+  padding: 16px 18px;
+  margin: 0 0 20px;
+  background: #f4f7fb;
+  border: 1px solid #d4e0eb;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.math-help summary {
+  display: list-item;
+  color: var(--navy);
+}
+
+.math-help summary small {
+  margin-left: 10px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.math-help p {
+  margin-top: 14px;
+}
+
+.math-help code {
+  overflow-wrap: anywhere;
+}
+
+.math-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 15px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+/* =========================================================
+   8. LESSON PREVIEW
+========================================================= */
+
+.lesson-preview {
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #f5faf7;
+  border: 1px solid #b6d6c8;
+  border-radius: 10px;
+}
+
+.lesson-preview .lesson-text {
+  margin-bottom: 20px;
+}
+
+.lesson-preview hr {
+  margin: 18px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.field-help {
+  display: block;
+  margin: 5px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* =========================================================
+   9. ENGINE FIELDS
+========================================================= */
+
+.engine-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.engine-fields label {
+  margin: 0 0 10px;
+}
+
+.solver-inputs .engine-fields {
+  grid-template-columns: 1fr;
+}
+
+/* =========================================================
+   10. PRECISION EXPLAINER
+========================================================= */
+
+.precision-explainer {
+  padding: 16px 18px;
+  margin: 15px 0;
+  background: #edf2f8;
+  border-left: 3px solid #172f50;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.precision-explainer p {
+  margin: 7px 0;
+}
+
+.precision-explainer .katex-display {
+  overflow: auto hidden;
+  padding: 7px 0;
+  font-size: 0.92em;
+}
+
+/* =========================================================
+   11. ROUNDING TOOLBAR
+========================================================= */
+
+.rounding-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 15px 0 10px;
+}
+
+.rounding-note {
+  max-width: 750px;
+  margin: 0;
+  color: #5d6d7c;
+  font-size: 12px;
+}
+
+.rounding-toolbar .btn {
+  flex: none;
+}
+
+.rounded-repeat {
+  background: #fff3df;
+  box-shadow: inset 3px 0 #d6a154;
+}
+
+.walkthrough-rounding {
+  padding: 10px;
+  color: #7b501e;
+  background: #fff3df;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.walkthrough-rounding:empty {
+  display: none;
+}
+
+/* =========================================================
+   12. RESULT METRICS
+========================================================= */
+
+.block-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.block-metrics > div {
+  flex: 1;
+  min-width: 120px;
+}
+
+.block-metrics span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.block-metrics strong {
+  display: block;
+  color: var(--navy);
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.block-metrics strong .number {
+  color: inherit;
+  font-size: inherit;
+}
+
+/* =========================================================
+   13. RESULT MATRIX
+========================================================= */
+
+.matrix-scroll {
+  overflow: auto;
+}
+
+.result-matrix {
+  display: table;
+  position: relative;
+  padding: 12px;
+  margin: 15px auto;
+  border-right: 3px solid var(--navy);
+  border-left: 3px solid var(--navy);
+}
+
+.matrix-row {
+  display: table-row;
+}
+
+.matrix-row > [role="cell"] {
+  display: table-cell;
+  padding: 10px 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.matrix-sequence {
+  display: grid;
+  gap: 6px;
+}
+
+.matrix-sequence figure {
+  margin: 0;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--line, #e3e9f0);
+}
+
+.matrix-sequence figure:first-child {
+  border-top: 0;
+}
+
+.matrix-sequence figcaption {
+  display: grid;
+  gap: 2px;
+  font-size: 0.92rem;
+}
+
+.matrix-sequence figcaption span {
+  color: var(--muted, #52657c);
+  font-size: 0.86rem;
+}
+
+/* =========================================================
+   14. CHARTS & RESULTS
+========================================================= */
+
+.block-chart {
+  height: 360px;
+}
+
+.result-block {
+  margin-bottom: 15px;
+}
+
+.result-block .katex-display {
+  overflow: auto hidden;
+  padding: 8px 0;
+}
+
+/* =========================================================
+   15. ABOUT PAGE — GENERAL
+========================================================= */
+
+.about-page {
+  background: #f6f8f6;
+}
+
+.about-nav,
+.about-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  max-width: 1240px;
+  padding: 28px 30px;
+  margin: auto;
+}
+
+.about-nav .brand {
+  font-size: 25px;
+}
+
+.about-page main {
+  max-width: 1240px;
+  padding: 0 30px;
+  margin: auto;
+}
+
+/* =========================================================
+   16. ABOUT HERO
+========================================================= */
+
+.about-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  padding: 60px 0 70px;
+}
+
+.about-hero h1 {
+  margin: 18px 0 23px;
+  color: #172f50;
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.13;
+  letter-spacing: -1.7px;
+}
+
+.about-hero h1 em {
+  color: #087e76;
+  font-style: normal;
+}
+
+.about-lead {
+  max-width: 540px;
+  margin-bottom: 28px;
+  color: #5d736e;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.about-anchor {
+  color: #172f50;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* =========================================================
+   17. ABOUT FACTS
+========================================================= */
+
+.about-facts {
+  display: flex;
+  gap: 35px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.about-facts > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-facts strong {
+  color: #172f50;
+  font-size: 27px;
+}
+
+.about-facts span {
+  max-width: 125px;
+  color: #647970;
+  font-size: 11px;
+}
+
+/* =========================================================
+   18. ABOUT ARTWORK
+========================================================= */
+
+.about-art {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d6e4de;
+  border-radius: 24px;
+  box-shadow: 0 25px 70px #173c2e13;
+  transform: rotate(3deg);
+}
+
+.about-art-heading {
+  padding: 20px 25px;
+  color: #62776e;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+
+.about-equation {
+  padding: 22px 20px 0;
+  color: #172f50;
+  font-size: 22px;
+}
+
+.about-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 25px;
+  background: #edf5f1;
+}
+
+.about-result > span:first-child {
+  color: #62766e;
+  font-size: 11px;
+}
+
+.about-result strong {
+  color: #172f50;
+  font-size: 22px;
+}
+
+.about-result .badge {
+  font-size: 9px;
+}
+
+/* =========================================================
+   19. ABOUT SECTIONS
+========================================================= */
+
+.about-section {
+  padding: 65px 0;
+  border-top: 1px solid #dce7e1;
+}
+
+.about-section-heading {
+  max-width: 580px;
+  margin-bottom: 34px;
+}
+
+.about-section h2,
+.about-methods h2 {
+  color: #172f50;
+  font-size: 32px;
+  letter-spacing: -0.8px;
+}
+
+.about-section p,
+.about-methods p {
+  color: #60766d;
+}
+
+/* =========================================================
+   20. ABOUT FEATURE GRID
+========================================================= */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.about-feature {
+  padding: 25px 20px;
+  background: #fff;
+  border: 1px solid #dce7e1;
+  border-radius: 13px;
+}
+
+.about-feature > span {
+  color: #087e76;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.about-feature h3 {
+  margin: 22px 0 10px;
+  color: #172f50;
+  font-size: 18px;
+}
+
+.about-feature p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   21. ABOUT METHODS
+========================================================= */
+
+.about-methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding: 40px;
+  background: #e8f1ec;
+  border-radius: 20px;
+}
+
+.about-methods .eyebrow {
+  color: #087e76;
+}
+
+.about-method-list {
+  display: grid;
+  gap: 0;
+}
+
+.about-method-list > div {
+  padding: 15px 0;
+  border-bottom: 1px solid #c9dcd1;
+}
+
+.about-method-list > div:last-child {
+  border: 0;
+}
+
+.about-method-list strong {
+  display: block;
+  color: #172f50;
+}
+
+.about-method-list span {
+  color: #60786b;
+  font-size: 12px;
+}
+
+/* =========================================================
+   22. ABOUT PRINCIPLES
+========================================================= */
+
+.about-principles {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  margin-top: 65px;
+}
+
+.about-precision {
+  padding: 30px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.about-precision > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.about-precision > div span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.about-precision strong {
+  color: #172f50;
+  font-family: Consolas, monospace;
+}
+
+.about-precision p {
+  margin-bottom: 0;
+  font-size: 12px;
+}
+
+/* =========================================================
+   23. ABOUT CLOSING
+========================================================= */
+
+.about-closing {
+  padding: 45px;
+  margin: 20px 0 50px;
+  background: linear-gradient(115deg, #084d48, #172f50);
+  border-radius: 20px;
+  color: #fff;
+  text-align: center;
+}
+
+.about-closing .eyebrow {
+  color: #abd4c7;
+}
+
+.about-closing h2 {
+  font-size: 32px;
+  letter-spacing: -0.6px;
+}
+
+.about-closing p:not(.eyebrow) {
+  max-width: 730px;
+  margin: 0 auto 25px;
+  color: #d1e5df;
+}
+
+/* =========================================================
+   24. ABOUT FOOTER
+========================================================= */
+
+.about-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.about-footer .brand {
+  font-size: 18px;
+}
+
+/* =========================================================
+   25. ADMIN TOPBAR
+   MATCHED ADMIN NAME & STUDENT VIEW DESIGN
+========================================================= */
+
+.admin-topbar > .row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+}
+
+/* Shared visual style for Admin name and Student view */
+
+.admin-topbar > .row > .small,
+.admin-topbar > .row > .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 42px;
+  margin: 0;
+  padding: 5px 12px;
+
+  color: #eaf7f5;
+  background: linear-gradient(125deg, #172e42, #203d50, #123d40);
+
+  border: 1px solid rgba(8, 126, 118, 0.4);
+  border-radius: 9px;
+
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+/* Admin name */
+
+.admin-topbar > .row > .small {
+  gap: 8px;
+  padding-left: 6px;
+  cursor: default;
+}
+
+/* Admin avatar */
+
+.admin-topbar > .row > .small::before {
+  content: "AB";
+
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+
+  color: #fff;
+  background: linear-gradient(145deg, #0da99a, #087e76);
+
+  border-radius: 7px;
+
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* Student view button */
+
+.admin-topbar > .row > .btn {
+  flex: none;
+  gap: 7px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Shared hover effect */
+
+.admin-topbar > .row > .small:hover,
+.admin-topbar > .row > .btn:hover {
+  color: #fff;
+  background: linear-gradient(125deg, #203d50, #075b57);
+  border-color: #0da99a;
+  box-shadow: 0 4px 14px rgba(8, 126, 118, 0.18);
+}
+
+/* Student view subtle hover movement */
+
+.admin-topbar > .row > .btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Keyboard accessibility */
+
+.admin-topbar > .row > .btn:focus-visible,
+.admin-topbar > .row > .small:focus-visible {
+  outline: 3px solid #0da99a;
+  outline-offset: 3px;
+}
+
+/* Logout form */
+
+.admin-topbar > .row > form {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* Sign out button */
+
+.admin-topbar > .row > form > .signout {
+  margin: 0;
+}
+
+/* =========================================================
+   26. RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .about-hero {
+    gap: 30px;
+  }
+
+  .about-hero h1 {
+    font-size: 38px;
+  }
+
+  .about-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-principles,
+  .about-methods {
+    gap: 30px;
+  }
+
+  .studio-hero {
+    padding: 25px;
+  }
+
+  .studio-hero h1 {
+    font-size: 28px;
+  }
+
+  .editor-summary #save-state {
+    margin-left: 0;
+  }
+}
+
+/* =========================================================
+   27. RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 680px) {
+  /* About navigation */
+
+  .about-nav,
+  .about-footer {
+    flex-wrap: wrap;
+    padding: 20px;
+  }
+
+  .about-nav .badge {
+    display: none;
+  }
+
+  .about-page main {
+    padding: 0 20px;
+  }
+
+  /* About hero */
+
+  .about-hero {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 30px 0 45px;
+  }
+
+  .about-hero h1 {
+    font-size: 38px;
+  }
+
+  .about-facts {
+    gap: 20px;
+  }
+
+  .about-art {
+    transform: none;
+  }
+
+  /* About sections */
+
+  .about-section {
+    padding: 40px 0;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .about-feature {
+    padding: 20px;
+  }
+
+  .about-feature h3 {
+    margin: 12px 0;
+  }
+
+  /* About methods and principles */
+
+  .about-methods,
+  .about-principles {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 25px;
+  }
+
+  .about-principles {
+    gap: 20px;
+    padding: 35px 0;
+    margin-top: 25px;
+  }
+
+  /* About closing */
+
+  .about-closing {
+    padding: 30px 22px;
+  }
+
+  .about-section h2,
+  .about-methods h2,
+  .about-closing h2 {
+    font-size: 27px;
+  }
+
+  /* Catalogue filters */
+
+  .catalogue-filters {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .catalogue-filters label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .catalogue-filters p {
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Studio */
+
+  .studio-hero h1 {
+    font-size: 25px;
+  }
+
+  .studio-hero .btn {
+    margin-top: 18px;
+  }
+
+  .editor-summary {
+    gap: 10px;
+  }
+
+  /* Editor tabs */
+
+  .editor-tabs {
+    top: 0;
+    gap: 5px;
+  }
+
+  .editor-tabs .tab {
+    padding: 7px 10px;
+  }
+
+  /* Editor save bar */
+
+  .editor-save-bar {
+    position: static;
+    display: block;
+  }
+
+  .editor-save-bar > div + div {
+    margin-top: 15px;
+  }
+
+  /* Rounding toolbar */
+
+  .rounding-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Engine fields */
+
+  .engine-fields {
+    grid-template-columns: 1fr;
+  }
+
+  /* Matrix */
+
+  .matrix-row > [role="cell"] {
+    padding: 8px 12px;
+  }
+
+  /* Footer */
+
+  .admin-footer {
+    padding: 20px;
+  }
+
+  /* Charts */
+
+  .block-chart {
+    height: 300px;
+  }
+
+  /* Admin topbar */
+
+  .admin-topbar > .row {
+    gap: 8px;
+  }
+
+  .admin-topbar > .row > .small,
+  .admin-topbar > .row > .btn {
+    min-height: 38px;
+    padding: 4px 9px;
+    font-size: 13px;
+  }
+
+  .admin-topbar > .row > .small::before {
+    width: 27px;
+    height: 27px;
+    flex-basis: 27px;
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   28. ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-topbar > .row > .small,
+  .admin-topbar > .row > .btn {
+    transition: none;
+  }
+
+  .admin-topbar > .row > .btn:hover {
+    transform: none;
+  }
+}
