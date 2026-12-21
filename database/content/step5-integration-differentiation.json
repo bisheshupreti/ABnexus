@@ -1,0 +1,1009 @@
+{
+ "methods": [
+  {
+   "key": "trapezoidal",
+   "name": "Trapezoidal Rule",
+   "category": "Numerical Integration",
+   "sort_order": 40,
+   "formula": "I ≈ h/2 [f₀ + 2(f₁+…+fₙ₋₁) + fₙ]",
+   "formula_tex": "\\int_a^b f(x)\\,dx\\approx\\frac{h}{2}\\left[f_0+2\\sum_{i=1}^{n-1}f_i+f_n\\right]",
+   "theory": "Many integrals have no formula for their antiderivative, and others are known only as a table of measurements. Numerical integration estimates the area under the curve instead. The trapezoidal rule cuts the interval into \\(n\\) equal strips of width \\(h\\) and replaces the curve over each strip by a straight line, which turns the strip into a trapezoid whose area is easy to find. Adding the areas gives the estimate. It is the simplest composite rule, it needs only function values at the nodes, and it is the starting point for Romberg integration.",
+   "algorithm": [
+    {
+     "title": "Choose the number of strips",
+     "explanation": "More strips give a better estimate. Compute the strip width.",
+     "math": "h=\\frac{b-a}{n}"
+    },
+    {
+     "title": "Find the nodes",
+     "explanation": "The nodes are evenly spaced from \\(a\\) to \\(b\\).",
+     "math": "x_i=a+ih,\\quad i=0,\\dots,n"
+    },
+    {
+     "title": "Evaluate the function",
+     "explanation": "Compute the height \\(f(x_i)\\) at every node.",
+     "math": "f_i=f(x_i)"
+    },
+    {
+     "title": "Apply the weights",
+     "explanation": "The two end heights count once, the interior heights count twice.",
+     "math": "w=(1,2,2,\\dots,2,1)"
+    },
+    {
+     "title": "Add and scale",
+     "explanation": "Multiply the weighted sum by \\(h/2\\).",
+     "math": "I\\approx\\frac{h}{2}\\sum w_if_i"
+    },
+    {
+     "title": "Check by refining",
+     "explanation": "Double \\(n\\) and compare. The error should shrink by about a factor of 4.",
+     "math": "E\\approx-\\frac{(b-a)h^2}{12}f^{\\prime\\prime}(\\xi)"
+    }
+   ],
+   "applications": [
+    "Estimate the distance travelled from logged speed readings taken at regular intervals.",
+    "Compute the total charge from a sampled current, or the work done from a force measured along a path."
+   ],
+   "stepwise_explanation": "Each trapezoid has the average of its two end heights as its mean height. Where the curve bends upward the chord lies above it, so the trapezoid overestimates; where the curve bends downward it underestimates. Over a whole interval these errors partly cancel, and what remains shrinks with the square of the strip width: halve \\(h\\) and the error drops to about a quarter.",
+   "convergence": "The rule is exact for straight lines. For a smooth function the error is about \\(-\\frac{(b-a)}{12}h^2f^{\\prime\\prime}\\), so convex functions are overestimated and concave ones underestimated. Convergence is order \\(h^2\\): reliable, but slower than Simpson’s rules.",
+   "lesson_input": {
+    "f": "4/(1+x^2)",
+    "a": 0,
+    "b": 1,
+    "n": 8
+   },
+   "examples": [
+    {
+     "title": "Estimating π",
+     "description": "\\(\\int_0^1\\frac{4}{1+x^2}dx=\\pi\\). With 8 strips the estimate is about 3.1390.",
+     "input": {
+      "f": "4/(1+x^2)",
+      "a": 0,
+      "b": 1,
+      "n": 8
+     }
+    },
+    {
+     "title": "Area under sine",
+     "description": "\\(\\int_0^\\pi\\sin x\\,dx=2\\). The trapezoids slightly underestimate because sine is concave there.",
+     "input": {
+      "f": "sin(x)",
+      "a": 0,
+      "b": 3.141592653589793,
+      "n": 6
+     }
+    },
+    {
+     "title": "A convex curve",
+     "description": "\\(\\int_0^2x^3dx=4\\). The trapezoidal rule overestimates the convex curve and gives 4.25.",
+     "input": {
+      "f": "x^3",
+      "a": 0,
+      "b": 2,
+      "n": 4
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Parabola",
+     "question": "Fill in the heights and the weighted values for \\(\\int_0^2x^2dx\\) with 4 strips.",
+     "input": {
+      "f": "x^2",
+      "a": 0,
+      "b": 2,
+      "n": 4
+     }
+    },
+    {
+     "title": "Square root",
+     "question": "Fill in the heights and weighted values for \\(\\int_1^2\\sqrt x\\,dx\\) with 4 strips.",
+     "input": {
+      "f": "sqrt(x)",
+      "a": 1,
+      "b": 2,
+      "n": 4
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Trapezoidal estimate",
+     "description": "Read \\(a\\), \\(b\\) and \\(n\\) and print the trapezoidal estimate of the integral.",
+     "input": {
+      "f": "4/(1+x^2)",
+      "a": 0,
+      "b": 1,
+      "n": 8
+     }
+    },
+    {
+     "title": "Sine integral",
+     "description": "Same format for \\(\\int_0^\\pi\\sin x\\,dx\\).",
+     "input": {
+      "f": "sin(x)",
+      "a": 0,
+      "b": 3.141592653589793,
+      "n": 6
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What curve does the trapezoidal rule use between two nodes?",
+     "options": [
+      "A straight line",
+      "A parabola",
+      "A cubic",
+      "A horizontal line"
+     ],
+     "answer": "A",
+     "explanation": "Joining the two end heights with a chord gives a trapezoid."
+    },
+    {
+     "question": "What are the weights for \\(n=4\\)?",
+     "options": [
+      "1, 2, 2, 2, 1",
+      "1, 4, 2, 4, 1",
+      "1, 3, 3, 2, 1",
+      "1, 1, 1, 1, 1"
+     ],
+     "answer": "A",
+     "explanation": "Interior nodes are shared by two trapezoids and count twice."
+    },
+    {
+     "question": "With \\(h=0.5\\), \\(f_0=1\\), \\(f_1=2\\) and \\(f_2=5\\), the trapezoidal estimate is",
+     "options": [
+      "2.5",
+      "3.5",
+      "4.0",
+      "8.0"
+     ],
+     "answer": "A",
+     "explanation": "\\(\\frac{0.5}{2}[1+2\\cdot2+5]=0.25\\cdot10=2.5\\)."
+    },
+    {
+     "question": "If \\(n\\) is doubled, the error of the trapezoidal rule drops by about a factor of",
+     "options": [
+      "4",
+      "2",
+      "8",
+      "16"
+     ],
+     "answer": "A",
+     "explanation": "The error is proportional to \\(h^2\\), so halving \\(h\\) divides it by 4."
+    },
+    {
+     "question": "For a function with \\(f^{\\prime\\prime}>0\\) (curving upward), the trapezoidal rule",
+     "options": [
+      "Overestimates the integral",
+      "Underestimates the integral",
+      "Is exact",
+      "Gives zero"
+     ],
+     "answer": "A",
+     "explanation": "The chord lies above a convex curve."
+    },
+    {
+     "question": "For which functions is the trapezoidal rule exact?",
+     "options": [
+      "Straight lines",
+      "Parabolas",
+      "Cubics",
+      "Exponentials"
+     ],
+     "answer": "A",
+     "explanation": "The rule integrates a line exactly because each piece is a line."
+    }
+   ]
+  },
+  {
+   "key": "simpson_13",
+   "name": "Simpson’s 1/3 Rule",
+   "category": "Numerical Integration",
+   "sort_order": 41,
+   "formula": "I ≈ h/3 [f₀ + 4(f₁+f₃+…) + 2(f₂+f₄+…) + fₙ]",
+   "formula_tex": "\\int_a^b f(x)\\,dx\\approx\\frac{h}{3}\\left[f_0+4\\sum_{\\text{odd}}f_i+2\\sum_{\\text{even}}f_i+f_n\\right]",
+   "theory": "Simpson’s 1/3 rule improves on the trapezoidal rule by replacing the curve with parabolas instead of straight lines. Taking the strips two at a time, it fits the parabola through three consecutive points and integrates that parabola exactly, which gives the weights 1, 4, 1 times \\(h/3\\). Because a parabola follows a smooth curve much more closely than a chord does, the error falls with the fourth power of \\(h\\). Remarkably, the rule is exact not only for parabolas but also for cubics. The only restriction is that the number of strips must be even.",
+   "algorithm": [
+    {
+     "title": "Choose an even number of strips",
+     "explanation": "Each parabola spans two strips, so \\(n\\) must be even.",
+     "math": "n=2,4,6,\\dots"
+    },
+    {
+     "title": "Compute the width and nodes",
+     "explanation": "Evenly spaced as before.",
+     "math": "h=\\frac{b-a}{n},\\quad x_i=a+ih"
+    },
+    {
+     "title": "Evaluate the function",
+     "explanation": "Find \\(f(x_i)\\) at every node.",
+     "math": "f_i=f(x_i)"
+    },
+    {
+     "title": "Apply the weights",
+     "explanation": "Ends 1, odd-numbered nodes 4, even-numbered interior nodes 2.",
+     "math": "w=(1,4,2,4,\\dots,4,1)"
+    },
+    {
+     "title": "Add and scale",
+     "explanation": "Multiply the weighted sum by \\(h/3\\).",
+     "math": "I\\approx\\frac{h}{3}\\sum w_if_i"
+    },
+    {
+     "title": "Check by refining",
+     "explanation": "Doubling \\(n\\) should cut the error by about 16.",
+     "math": "E\\approx-\\frac{(b-a)h^4}{180}f^{(4)}(\\xi)"
+    }
+   ],
+   "applications": [
+    "Compute the volume of an irregular object from cross-section areas measured at equal spacings along its length.",
+    "Find the area of a field or lake from evenly spaced offsets measured to its boundary."
+   ],
+   "stepwise_explanation": "Three heights determine exactly one parabola, and the area under that parabola works out to \\(\\frac{h}{3}(f_0+4f_1+f_2)\\). The middle point counts four times because it is the best guide to the curve’s average height over the pair. Chaining these panels together makes the shared end points count twice, which is why the weights alternate 4, 2, 4, 2.",
+   "convergence": "The rule is exact for polynomials up to degree 3, and its error is about \\(-\\frac{(b-a)h^4}{180}f^{(4)}\\). Halving \\(h\\) divides the error by about 16. It needs an even number of strips; with an odd number, use the 3/8 rule on three of them.",
+   "lesson_input": {
+    "f": "4/(1+x^2)",
+    "a": 0,
+    "b": 1,
+    "n": 8
+   },
+   "examples": [
+    {
+     "title": "Estimating π",
+     "description": "\\(\\int_0^1\\frac{4}{1+x^2}dx=\\pi\\). Eight strips already give \\(3.14159\\).",
+     "input": {
+      "f": "4/(1+x^2)",
+      "a": 0,
+      "b": 1,
+      "n": 8
+     }
+    },
+    {
+     "title": "Exact for a cubic",
+     "description": "\\(\\int_0^2x^3dx=4\\). Simpson’s rule reproduces it exactly even with 4 strips.",
+     "input": {
+      "f": "x^3",
+      "a": 0,
+      "b": 2,
+      "n": 4
+     }
+    },
+    {
+     "title": "Area under sine",
+     "description": "\\(\\int_0^\\pi\\sin x\\,dx=2\\); the estimate is about 2.0001.",
+     "input": {
+      "f": "sin(x)",
+      "a": 0,
+      "b": 3.141592653589793,
+      "n": 8
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Parabola",
+     "question": "Fill in heights and weighted values for \\(\\int_0^2x^2dx\\) with 4 strips. The estimate is exact.",
+     "input": {
+      "f": "x^2",
+      "a": 0,
+      "b": 2,
+      "n": 4
+     }
+    },
+    {
+     "title": "Exponential",
+     "question": "Fill in heights and weighted values for \\(\\int_0^1e^xdx\\) with 4 strips.",
+     "input": {
+      "f": "exp(x)",
+      "a": 0,
+      "b": 1,
+      "n": 4
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Simpson 1/3 estimate",
+     "description": "Read \\(a\\), \\(b\\) and \\(n\\) (even) and print the estimate.",
+     "input": {
+      "f": "4/(1+x^2)",
+      "a": 0,
+      "b": 1,
+      "n": 8
+     }
+    },
+    {
+     "title": "Sine integral",
+     "description": "Same format for \\(\\int_0^\\pi\\sin x\\,dx\\).",
+     "input": {
+      "f": "sin(x)",
+      "a": 0,
+      "b": 3.141592653589793,
+      "n": 8
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What curve does Simpson’s 1/3 rule fit through three points?",
+     "options": [
+      "A parabola",
+      "A straight line",
+      "A cubic",
+      "A circle"
+     ],
+     "answer": "A",
+     "explanation": "Three points determine exactly one parabola."
+    },
+    {
+     "question": "Which values of \\(n\\) are allowed?",
+     "options": [
+      "Even numbers",
+      "Odd numbers",
+      "Multiples of 3",
+      "Any whole number"
+     ],
+     "answer": "A",
+     "explanation": "Each parabola uses two strips."
+    },
+    {
+     "question": "What are the weights for \\(n=4\\)?",
+     "options": [
+      "1, 4, 2, 4, 1",
+      "1, 2, 2, 2, 1",
+      "1, 3, 3, 2, 1",
+      "1, 4, 4, 4, 1"
+     ],
+     "answer": "A",
+     "explanation": "Odd-numbered nodes get 4, even-numbered interior nodes get 2."
+    },
+    {
+     "question": "Simpson’s 1/3 rule is exact for polynomials up to degree",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "answer": "A",
+     "explanation": "The cubic error term cancels by symmetry, so degree 3 is integrated exactly."
+    },
+    {
+     "question": "When \\(n\\) is doubled, the error is reduced by about a factor of",
+     "options": [
+      "16",
+      "4",
+      "2",
+      "8"
+     ],
+     "answer": "A",
+     "explanation": "The error is proportional to \\(h^4\\)."
+    },
+    {
+     "question": "With \\(h=1\\), \\(f_0=1\\), \\(f_1=3\\), \\(f_2=7\\), the estimate is",
+     "options": [
+      "6.67 (approximately)",
+      "10",
+      "5",
+      "7.5"
+     ],
+     "answer": "A",
+     "explanation": "\\(\\frac{1}{3}[1+4\\cdot3+7]=\\frac{20}{3}\\approx6.67\\)."
+    }
+   ]
+  },
+  {
+   "key": "simpson_38",
+   "name": "Simpson’s 3/8 Rule",
+   "category": "Numerical Integration",
+   "sort_order": 42,
+   "formula": "I ≈ 3h/8 [f₀ + 3f₁ + 3f₂ + 2f₃ + … + fₙ]",
+   "formula_tex": "\\int_a^b f(x)\\,dx\\approx\\frac{3h}{8}\\left[f_0+3f_1+3f_2+2f_3+\\cdots+f_n\\right]",
+   "theory": "Simpson’s 3/8 rule is the next member of the Newton–Cotes family. It takes the strips three at a time, fits the cubic through four consecutive points, and integrates that cubic exactly, which gives the weights 1, 3, 3, 1 times \\(3h/8\\). Like the 1/3 rule it is exact for cubics and has error of order \\(h^4\\), but its error constant is slightly larger. Its practical value is that it applies when the number of strips is a multiple of 3, and it can be combined with the 1/3 rule to handle any \\(n\\): use the 3/8 rule on three strips and the 1/3 rule on the rest.",
+   "algorithm": [
+    {
+     "title": "Choose a multiple of three",
+     "explanation": "Each cubic spans three strips.",
+     "math": "n=3,6,9,\\dots"
+    },
+    {
+     "title": "Compute the width and nodes",
+     "explanation": "Evenly spaced.",
+     "math": "h=\\frac{b-a}{n},\\quad x_i=a+ih"
+    },
+    {
+     "title": "Evaluate the function",
+     "explanation": "Find \\(f(x_i)\\) at every node.",
+     "math": "f_i=f(x_i)"
+    },
+    {
+     "title": "Apply the weights",
+     "explanation": "Ends 1; nodes that are multiples of 3 get 2 (they are shared by two groups); all others get 3.",
+     "math": "w=(1,3,3,2,3,3,2,\\dots,3,3,1)"
+    },
+    {
+     "title": "Add and scale",
+     "explanation": "Multiply the weighted sum by \\(3h/8\\).",
+     "math": "I\\approx\\frac{3h}{8}\\sum w_if_i"
+    },
+    {
+     "title": "Compare with the 1/3 rule",
+     "explanation": "For smooth functions the two agree closely; a large gap suggests the strips are too wide.",
+     "math": "E\\approx-\\frac{(b-a)h^4}{80}f^{(4)}(\\xi)"
+    }
+   ],
+   "applications": [
+    "Complete a Simpson integration when the number of data intervals is odd.",
+    "Integrate tabulated data whose spacing gives a multiple of three intervals, such as readings taken every four hours over a day and a half."
+   ],
+   "stepwise_explanation": "Fitting a cubic through four points uses one more point than the parabola and yields a rule of the same accuracy class, because the extra term integrates to zero by symmetry. That is the reason Simpson’s rules sit in pairs: the 1/3 rule and the 3/8 rule are both exact for cubics, and neither improves on the other in order.",
+   "convergence": "The rule is exact for polynomials up to degree 3 and its error is about \\(-\\frac{(b-a)h^4}{80}f^{(4)}\\), around 2.25 times the 1/3 rule’s error for the same \\(h\\). The 1/3 rule is therefore preferred whenever \\(n\\) is even.",
+   "lesson_input": {
+    "f": "4/(1+x^2)",
+    "a": 0,
+    "b": 1,
+    "n": 6
+   },
+   "examples": [
+    {
+     "title": "Estimating π",
+     "description": "\\(\\int_0^1\\frac{4}{1+x^2}dx=\\pi\\) with 6 strips.",
+     "input": {
+      "f": "4/(1+x^2)",
+      "a": 0,
+      "b": 1,
+      "n": 6
+     }
+    },
+    {
+     "title": "Exact for a cubic",
+     "description": "\\(\\int_0^3x^3dx=20.25\\). One group of three strips is exact.",
+     "input": {
+      "f": "x^3",
+      "a": 0,
+      "b": 3,
+      "n": 3
+     }
+    },
+    {
+     "title": "Area under sine",
+     "description": "\\(\\int_0^\\pi\\sin x\\,dx=2\\) with 6 strips.",
+     "input": {
+      "f": "sin(x)",
+      "a": 0,
+      "b": 3.141592653589793,
+      "n": 6
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Parabola",
+     "question": "Fill in heights and weighted values for \\(\\int_0^3x^2dx\\) with 3 strips. The estimate is exact: 9.",
+     "input": {
+      "f": "x^2",
+      "a": 0,
+      "b": 3,
+      "n": 3
+     }
+    },
+    {
+     "title": "Exponential",
+     "question": "Fill in heights and weighted values for \\(\\int_0^1e^xdx\\) with 3 strips.",
+     "input": {
+      "f": "exp(x)",
+      "a": 0,
+      "b": 1,
+      "n": 3
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Simpson 3/8 estimate",
+     "description": "Read \\(a\\), \\(b\\) and \\(n\\) (a multiple of 3) and print the estimate.",
+     "input": {
+      "f": "4/(1+x^2)",
+      "a": 0,
+      "b": 1,
+      "n": 6
+     }
+    },
+    {
+     "title": "Sine integral",
+     "description": "Same format for \\(\\int_0^\\pi\\sin x\\,dx\\) with 6 strips.",
+     "input": {
+      "f": "sin(x)",
+      "a": 0,
+      "b": 3.141592653589793,
+      "n": 6
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What curve does the 3/8 rule fit through four points?",
+     "options": [
+      "A cubic",
+      "A parabola",
+      "A line",
+      "A quartic"
+     ],
+     "answer": "A",
+     "explanation": "Four points determine a unique cubic."
+    },
+    {
+     "question": "Which values of \\(n\\) can the pure 3/8 rule use?",
+     "options": [
+      "Multiples of 3",
+      "Even numbers",
+      "Odd numbers only",
+      "Powers of 2"
+     ],
+     "answer": "A",
+     "explanation": "Each cubic spans three strips."
+    },
+    {
+     "question": "What are the weights for \\(n=6\\)?",
+     "options": [
+      "1, 3, 3, 2, 3, 3, 1",
+      "1, 4, 2, 4, 2, 4, 1",
+      "1, 2, 2, 2, 2, 2, 1",
+      "1, 3, 3, 3, 3, 3, 1"
+     ],
+     "answer": "A",
+     "explanation": "The shared node \\(x_3\\) belongs to two groups and gets weight 2."
+    },
+    {
+     "question": "The multiplier of the weighted sum is",
+     "options": [
+      "\\(\\frac{3h}{8}\\)",
+      "\\(\\frac{h}{3}\\)",
+      "\\(\\frac{h}{2}\\)",
+      "\\(\\frac{8h}{3}\\)"
+     ],
+     "answer": "A",
+     "explanation": "The area under the cubic through four points is \\(\\frac{3h}{8}(f_0+3f_1+3f_2+f_3)\\)."
+    },
+    {
+     "question": "The 3/8 rule is exact for polynomials up to degree",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+     ],
+     "answer": "A",
+     "explanation": "Like the 1/3 rule, it integrates cubics exactly."
+    },
+    {
+     "question": "With \\(n=5\\) strips, which approach works?",
+     "options": [
+      "3/8 rule on three strips and 1/3 rule on the other two",
+      "The 1/3 rule alone",
+      "The 3/8 rule alone",
+      "Neither can be used"
+     ],
+     "answer": "A",
+     "explanation": "A multiple-of-2 block and a multiple-of-3 block together cover any \\(n\\ge2\\)."
+    }
+   ]
+  },
+  {
+   "key": "romberg",
+   "name": "Romberg Integration",
+   "category": "Numerical Integration",
+   "sort_order": 43,
+   "formula": "R(k,j) = (4ʲ R(k,j−1) − R(k−1,j−1)) / (4ʲ − 1)",
+   "formula_tex": "R_{k,j}=\\frac{4^{j}R_{k,j-1}-R_{k-1,j-1}}{4^{j}-1}",
+   "theory": "Romberg integration squeezes much more accuracy out of the trapezoidal rule. It first computes trapezoidal estimates with 1, 2, 4, 8, … strips, reusing every function value already found. Then it exploits a fact about the trapezoidal error: it is a series in even powers of \\(h\\), namely \\(c_1h^2+c_2h^4+c_3h^6+\\cdots\\). Mixing two estimates in exactly the right proportion cancels the \\(h^2\\) term, leaving an estimate with error of order \\(h^4\\). Repeating this on the new column cancels \\(h^4\\), then \\(h^6\\), and so on. This process is Richardson extrapolation, and the resulting triangular table converges extremely fast for smooth functions.",
+   "algorithm": [
+    {
+     "title": "Compute the first trapezoid",
+     "explanation": "One strip over the whole interval.",
+     "math": "R_{1,1}=\\frac{b-a}{2}\\left[f(a)+f(b)\\right]"
+    },
+    {
+     "title": "Halve the step",
+     "explanation": "Each new row adds only the midpoints of the existing strips.",
+     "math": "R_{k,1}=\\tfrac12R_{k-1,1}+h_k\\sum f(\\text{new midpoints})"
+    },
+    {
+     "title": "Extrapolate the first column",
+     "explanation": "Combine neighbouring trapezoids to cancel the \\(h^2\\) error term.",
+     "math": "R_{k,2}=\\frac{4R_{k,1}-R_{k-1,1}}{3}"
+    },
+    {
+     "title": "Continue across",
+     "explanation": "Each further column removes the next even power of \\(h\\).",
+     "math": "R_{k,j}=\\frac{4^{j-1}R_{k,j-1}-R_{k-1,j-1}}{4^{j-1}-1}"
+    },
+    {
+     "title": "Read the diagonal",
+     "explanation": "The bottom-right entry is the best estimate.",
+     "math": "I\\approx R_{m,m}"
+    },
+    {
+     "title": "Judge convergence",
+     "explanation": "Compare the last two diagonal entries. If they agree to the needed digits, stop.",
+     "math": "|R_{m,m}-R_{m-1,m-1}|<\\tau"
+    }
+   ],
+   "applications": [
+    "Compute integrals to high accuracy cheaply when the integrand is smooth, as in physics and engineering codes.",
+    "Provide a reliable error indicator for an integral: the change between diagonal entries."
+   ],
+   "stepwise_explanation": "Each entry in the first column is already a decent estimate; the extrapolation works like a smart average. If \\(I(h)=I+c_1h^2+\\cdots\\) and \\(I(h/2)=I+c_1h^2/4+\\cdots\\), then \\(\\frac{4I(h/2)-I(h)}{3}\\) removes the \\(c_1\\) term. Doing that again and again produces a rule of higher order at the price of nothing but arithmetic on numbers you already have.",
+   "convergence": "For analytic integrands the diagonal converges faster than any fixed power of \\(h\\). The method needs \\(f\\) to be smooth on the whole interval; a singularity or a kink destroys the even-power error series and the extrapolation stops helping.",
+   "lesson_input": {
+    "f": "4/(1+x^2)",
+    "a": 0,
+    "b": 1,
+    "levels": 4
+   },
+   "examples": [
+    {
+     "title": "Estimating π",
+     "description": "\\(\\int_0^1\\frac{4}{1+x^2}dx=\\pi\\). Four rows reach about 3.14158; the diagonal homes in quickly.",
+     "input": {
+      "f": "4/(1+x^2)",
+      "a": 0,
+      "b": 1,
+      "levels": 4
+     }
+    },
+    {
+     "title": "Area under sine",
+     "description": "\\(\\int_0^\\pi\\sin x\\,dx=2\\) from five rows.",
+     "input": {
+      "f": "sin(x)",
+      "a": 0,
+      "b": 3.141592653589793,
+      "levels": 5
+     }
+    },
+    {
+     "title": "Gaussian bell",
+     "description": "\\(\\int_0^1e^{-x^2}dx\\approx0.7468241\\), a famous integral without a closed form.",
+     "input": {
+      "f": "exp(-x^2)",
+      "a": 0,
+      "b": 1,
+      "levels": 5
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Three rows for π",
+     "question": "Fill in the first three rows of the Romberg table for \\(\\int_0^1\\frac{4}{1+x^2}dx\\).",
+     "input": {
+      "f": "4/(1+x^2)",
+      "a": 0,
+      "b": 1,
+      "levels": 3
+     }
+    },
+    {
+     "title": "Exponential",
+     "question": "Fill in the first three rows of the table for \\(\\int_0^1e^xdx\\).",
+     "input": {
+      "f": "exp(x)",
+      "a": 0,
+      "b": 1,
+      "levels": 3
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Romberg estimate",
+     "description": "Read \\(a\\), \\(b\\) and the number of rows \\(m\\). Print the bottom-right entry of the Romberg table.",
+     "input": {
+      "f": "4/(1+x^2)",
+      "a": 0,
+      "b": 1,
+      "levels": 4
+     }
+    },
+    {
+     "title": "Sine integral",
+     "description": "Same format for \\(\\int_0^\\pi\\sin x\\,dx\\) with five rows.",
+     "input": {
+      "f": "sin(x)",
+      "a": 0,
+      "b": 3.141592653589793,
+      "levels": 5
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What is the first column of a Romberg table?",
+     "options": [
+      "Trapezoidal estimates with 1, 2, 4, 8, … strips",
+      "Simpson estimates",
+      "Exact values",
+      "Derivatives"
+     ],
+     "answer": "A",
+     "explanation": "The table is seeded with trapezoids of doubling resolution."
+    },
+    {
+     "question": "What error series does the trapezoidal rule have?",
+     "options": [
+      "Even powers of \\(h\\): \\(h^2,h^4,\\dots\\)",
+      "All powers of \\(h\\)",
+      "Odd powers of \\(h\\) only",
+      "A constant"
+     ],
+     "answer": "A",
+     "explanation": "The Euler–Maclaurin expansion contains only even powers for smooth functions."
+    },
+    {
+     "question": "The first extrapolation \\(\\frac{4R_{k,1}-R_{k-1,1}}{3}\\) equals",
+     "options": [
+      "Simpson’s 1/3 rule",
+      "The trapezoidal rule",
+      "The midpoint rule",
+      "Simpson’s 3/8 rule"
+     ],
+     "answer": "A",
+     "explanation": "Richardson extrapolation of two trapezoids reproduces Simpson’s rule."
+    },
+    {
+     "question": "How many subintervals does row 4 of the table use?",
+     "options": [
+      "8",
+      "4",
+      "16",
+      "2"
+     ],
+     "answer": "A",
+     "explanation": "Row \\(k\\) uses \\(2^{k-1}\\) strips, so row 4 uses 8."
+    },
+    {
+     "question": "Where is the best estimate in the table?",
+     "options": [
+      "The bottom-right entry",
+      "The top-left entry",
+      "The first column",
+      "The last column of the first row"
+     ],
+     "answer": "A",
+     "explanation": "The diagonal entries are the most extrapolated."
+    },
+    {
+     "question": "Romberg integration works best when \\(f\\) is",
+     "options": [
+      "Smooth over the whole interval",
+      "Discontinuous",
+      "Oscillating wildly",
+      "Known only at three points"
+     ],
+     "answer": "A",
+     "explanation": "Extrapolation relies on a clean power series for the error."
+    }
+   ]
+  },
+  {
+   "key": "numerical_differentiation",
+   "name": "Numerical Differentiation",
+   "category": "Numerical Differentiation",
+   "sort_order": 50,
+   "formula": "f′(x) ≈ [f(x+h) − f(x−h)] / 2h",
+   "formula_tex": "f^{\\prime}(x)\\approx\\frac{f(x+h)-f(x-h)}{2h}",
+   "theory": "A derivative is a limit, but a computer can only use a small step. Numerical differentiation estimates \\(f^{\\prime}(x)\\) from function values at nearby points. The forward difference uses \\(x\\) and \\(x+h\\); the backward difference uses \\(x-h\\) and \\(x\\); the central difference uses both sides. Taylor series show why they differ in quality: the central difference cancels the leading error term, so its error is proportional to \\(h^2\\) instead of \\(h\\). The five-point formula cancels even more and reaches order \\(h^4\\), and a three-point formula gives the second derivative. Numerical differentiation is essential when \\(f\\) is known only from data.",
+   "algorithm": [
+    {
+     "title": "Pick the point and step",
+     "explanation": "Choose \\(x\\) and a small step \\(h\\).",
+     "math": "x,\\;h"
+    },
+    {
+     "title": "Choose a formula",
+     "explanation": "Forward and backward differences are first order; central is second order; the five-point formula is fourth order.",
+     "math": "f^{\\prime}(x)\\approx\\frac{f(x+h)-f(x-h)}{2h}"
+    },
+    {
+     "title": "Evaluate the function",
+     "explanation": "Compute \\(f\\) at the required points \\(x\\pm h\\) (and \\(x\\pm2h\\) for five points).",
+     "math": "f(x\\pm h)"
+    },
+    {
+     "title": "Compute the quotient",
+     "explanation": "Subtract and divide by the correct multiple of \\(h\\).",
+     "math": "D(h)"
+    },
+    {
+     "title": "Halve h and compare",
+     "explanation": "The error should drop by \\(2^p\\) for an order-\\(p\\) formula. Ratios close to \\(2^p\\) confirm the formula.",
+     "math": "\\frac{|D(h)-f^{\\prime}|}{|D(h/2)-f^{\\prime}|}\\approx2^p"
+    },
+    {
+     "title": "Respect the rounding limit",
+     "explanation": "Below some \\(h\\), subtracting nearly equal values destroys digits. Do not shrink \\(h\\) without limit.",
+     "math": "h_{\\text{best}}\\sim\\varepsilon_{\\text{machine}}^{1/(p+1)}"
+    }
+   ],
+   "applications": [
+    "Estimate velocity and acceleration from position readings recorded by a GPS or a sensor.",
+    "Compute slopes and curvatures of a measured curve, such as a stress–strain relation, where no formula is known."
+   ],
+   "stepwise_explanation": "Taylor’s expansion says \\(f(x+h)=f(x)+hf^{\\prime}+\\frac{h^2}{2}f^{\\prime\\prime}+\\cdots\\) and \\(f(x-h)=f(x)-hf^{\\prime}+\\frac{h^2}{2}f^{\\prime\\prime}-\\cdots\\). Subtract them and the \\(f^{\\prime\\prime}\\) term cancels, which is exactly the improvement the central difference has over the forward difference. Add them and the \\(f^{\\prime}\\) term cancels, which gives the second-derivative formula.",
+   "convergence": "Truncation error shrinks as \\(h\\) shrinks (\\(O(h)\\), \\(O(h^2)\\) or \\(O(h^4)\\)), but rounding error grows like \\(\\varepsilon/h\\). The total error is therefore smallest at a moderate \\(h\\); the table of halved steps shows both regimes.",
+   "lesson_input": {
+    "f": "sin(x)",
+    "x": 1,
+    "h": 0.1,
+    "scheme": "central"
+   },
+   "examples": [
+    {
+     "title": "Central difference of sine",
+     "description": "Estimate \\(\\frac{d}{dx}\\sin x\\) at \\(x=1\\); the exact value is \\(\\cos1=0.5403\\).",
+     "input": {
+      "f": "sin(x)",
+      "x": 1,
+      "h": 0.1,
+      "scheme": "central"
+     }
+    },
+    {
+     "title": "Forward difference of exp",
+     "description": "Estimate \\(\\frac{d}{dx}e^x\\) at \\(x=0\\) (exact 1). The forward difference overestimates for a convex function.",
+     "input": {
+      "f": "exp(x)",
+      "x": 0,
+      "h": 0.1,
+      "scheme": "forward"
+     }
+    },
+    {
+     "title": "Second derivative",
+     "description": "Estimate \\(f^{\\prime\\prime}(1)\\) for \\(f(x)=x^3\\); the exact value is 6.",
+     "input": {
+      "f": "x^3",
+      "x": 1,
+      "h": 0.1,
+      "scheme": "second"
+     }
+    },
+    {
+     "title": "Five-point formula",
+     "description": "The fourth-order formula for \\(\\frac{d}{dx}\\sin x\\) at \\(x=1\\) is accurate to about seven digits with \\(h=0.1\\).",
+     "input": {
+      "f": "sin(x)",
+      "x": 1,
+      "h": 0.1,
+      "scheme": "five_point"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Forward difference of x²",
+     "question": "Fill in the estimate and error for the forward difference of \\(x^2\\) at \\(x=1\\), halving \\(h\\) each row from 0.5.",
+     "input": {
+      "f": "x^2",
+      "x": 1,
+      "h": 0.5,
+      "scheme": "forward"
+     }
+    },
+    {
+     "title": "Central difference of sine",
+     "question": "Fill in the estimate and error for the central difference of \\(\\sin x\\) at \\(x=1\\), halving \\(h\\) each row from 0.4.",
+     "input": {
+      "f": "sin(x)",
+      "x": 1,
+      "h": 0.4,
+      "scheme": "central"
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Central difference",
+     "description": "Read \\(x\\) and \\(h\\) from standard input and print the central-difference estimate of \\(f^{\\prime}(x)\\) for \\(f(x)=\\sin x\\).",
+     "input": {
+      "f": "sin(x)",
+      "x": 1,
+      "h": 0.1,
+      "scheme": "central"
+     }
+    },
+    {
+     "title": "Five-point formula",
+     "description": "Print the five-point estimate of \\(f^{\\prime}(x)\\).",
+     "input": {
+      "f": "sin(x)",
+      "x": 1,
+      "h": 0.1,
+      "scheme": "five_point"
+     }
+    },
+    {
+     "title": "Second derivative",
+     "description": "Print the three-point estimate of \\(f^{\\prime\\prime}(x)\\) for \\(f(x)=x^3\\).",
+     "input": {
+      "f": "x^3",
+      "x": 1,
+      "h": 0.1,
+      "scheme": "second"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What is the order of the central difference error?",
+     "options": [
+      "\\(O(h^2)\\)",
+      "\\(O(h)\\)",
+      "\\(O(h^4)\\)",
+      "\\(O(1)\\)"
+     ],
+     "answer": "A",
+     "explanation": "The \\(f^{\\prime\\prime}\\) terms cancel, leaving \\(h^2\\) as the leading error."
+    },
+    {
+     "question": "Which formula is only first-order accurate?",
+     "options": [
+      "The forward difference",
+      "The central difference",
+      "The five-point formula",
+      "The second-derivative formula"
+     ],
+     "answer": "A",
+     "explanation": "The forward difference error is about \\(\\frac{h}{2}f^{\\prime\\prime}\\)."
+    },
+    {
+     "question": "The standard three-point formula for \\(f^{\\prime\\prime}(x)\\) is",
+     "options": [
+      "\\(\\frac{f(x+h)-2f(x)+f(x-h)}{h^2}\\)",
+      "\\(\\frac{f(x+h)-f(x-h)}{2h}\\)",
+      "\\(\\frac{f(x+h)-f(x)}{h}\\)",
+      "\\(\\frac{f(x+h)+f(x-h)}{2}\\)"
+     ],
+     "answer": "A",
+     "explanation": "Adding the two Taylor expansions cancels the first-derivative term."
+    },
+    {
+     "question": "When \\(h\\) is halved, the error of a second-order formula falls by about",
+     "options": [
+      "4",
+      "2",
+      "8",
+      "16"
+     ],
+     "answer": "A",
+     "explanation": "Error proportional to \\(h^2\\) drops to a quarter."
+    },
+    {
+     "question": "Why can making \\(h\\) extremely small make the estimate worse?",
+     "options": [
+      "Rounding error from subtracting nearly equal numbers grows",
+      "The formula stops being valid",
+      "The derivative changes",
+      "The computer cannot divide by small numbers"
+     ],
+     "answer": "A",
+     "explanation": "The rounding error is of size about \\(\\varepsilon/h\\)."
+    },
+    {
+     "question": "For \\(f(x)=x^2\\) at \\(x=1\\), \\(h=0.1\\), the central difference gives",
+     "options": [
+      "2",
+      "2.1",
+      "1.9",
+      "2.01"
+     ],
+     "answer": "A",
+     "explanation": "\\(\\frac{1.21-0.81}{0.2}=2\\), exact because central differences are exact for quadratics."
+    }
+   ]
+  }
+ ]
+}

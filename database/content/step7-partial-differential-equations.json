@@ -1,0 +1,233 @@
+{
+ "methods": [
+  {
+   "key": "laplace",
+   "name": "Laplace Equation",
+   "category": "Partial Differential Equations",
+   "sort_order": 70,
+   "formula": "∇²u = ∂²u/∂x² + ∂²u/∂y² = 0",
+   "formula_tex": "\\nabla^2u=\\frac{\\partial^2u}{\\partial x^2}+\\frac{\\partial^2u}{\\partial y^2}=0",
+   "theory": "Laplace’s equation \\(\\nabla^2u=0\\) describes anything that has settled into a steady state without sources: the temperature in a plate once the heat has stopped changing, the electric potential in a region with no charge, the height of a stretched soap film. Solutions are called harmonic functions, and they have a striking property: the value at any point is the average of the values around it. Numerically that property is the whole method. Cover the plate with a grid, replace the two second derivatives by differences, and the equation says that every interior node equals the average of its four neighbours. The edge values are given, so the interior values form a system of linear equations. Instead of solving it directly, this lesson uses iteration: start with a guess, repeatedly replace each node by the average of its neighbours, and stop when nothing changes. This is Liebmann’s method, which is Gauss-Seidel iteration applied to the grid.",
+   "algorithm": [
+    {
+     "title": "Set up the grid",
+     "explanation": "Divide the plate into a square grid with equal spacing. The edge nodes carry the known temperatures; the interior nodes are the unknowns.",
+     "math": "u_{i,j},\\quad i,j=0,\\dots,m+1"
+    },
+    {
+     "title": "Replace the derivatives",
+     "explanation": "Central differences in both directions turn the equation into a relation between a node and its four neighbours.",
+     "math": "\\frac{u_{i+1,j}-2u_{i,j}+u_{i-1,j}}{h^2}+\\frac{u_{i,j+1}-2u_{i,j}+u_{i,j-1}}{h^2}=0"
+    },
+    {
+     "title": "Solve for the centre value",
+     "explanation": "Rearranging gives the averaging rule.",
+     "math": "u_{i,j}=\\frac{u_{i-1,j}+u_{i+1,j}+u_{i,j-1}+u_{i,j+1}}{4}"
+    },
+    {
+     "title": "Start from a guess",
+     "explanation": "The average of the edge temperatures is a sensible first guess for every interior node.",
+     "math": "u^{(0)}_{i,j}=\\bar u_{\\text{edges}}"
+    },
+    {
+     "title": "Sweep the grid",
+     "explanation": "Visit every interior node in order, replacing it by the average of its neighbours and using the newest values available. A relaxation factor \\(\\omega\\) between 1 and 2 can speed this up.",
+     "math": "u^{(k+1)}_{i,j}=(1-\\omega)u^{(k)}_{i,j}+\\frac{\\omega}{4}\\left(u_{i-1,j}+u_{i+1,j}+u_{i,j-1}+u_{i,j+1}\\right)"
+    },
+    {
+     "title": "Stop when the grid balances",
+     "explanation": "Measure the largest change in a sweep and stop when it is below the tolerance.",
+     "math": "\\max_{i,j}\\left|u^{(k+1)}_{i,j}-u^{(k)}_{i,j}\\right|\\le\\tau"
+    }
+   ],
+   "applications": [
+    "Find the steady-state temperature distribution in a metal plate whose edges are held at fixed temperatures.",
+    "Compute the electric potential between conducting plates, or the potential flow of a fluid around a body."
+   ],
+   "stepwise_explanation": "Picture the plate as a trampoline held at different heights around its edges. A sheet in equilibrium has no bumps: every point sits at the average height of its neighbours. The iteration lets that equilibrium emerge. Each sweep lets heat (or height) flow a little farther in from the edges; after enough sweeps the grid stops changing, and what is left is the steady state. For a square plate with one edge at 100 and the others at 0, symmetry shows that the centre must be at 25, a quarter of the average of the edges, which the first lesson example reproduces.",
+   "convergence": "Gauss-Seidel converges for this problem, at a rate that slows as the grid gets finer: the error shrinks by roughly \\(\\cos^2\\!\\big(\\pi/(m+1)\\big)\\) per sweep. Over-relaxation with a well-chosen \\(\\omega\\) (near \\(2/(1+\\sin(\\pi/(m+1)))\\)) can cut the number of sweeps dramatically. The maximum principle guarantees that every interior value lies between the smallest and largest edge temperatures, which is a quick sanity check on any answer.",
+   "lesson_input": {
+    "m": 3,
+    "top": 100,
+    "bottom": 0,
+    "left": 0,
+    "right": 0,
+    "tolerance": 1e-08,
+    "max_iterations": 400,
+    "omega": 1
+   },
+   "examples": [
+    {
+     "title": "One hot edge",
+     "description": "A square plate with the top edge at 100° and the other three at 0°, on a \\(3\\times3\\) interior grid. By symmetry the centre is exactly 25°.",
+     "input": {
+      "m": 3,
+      "top": 100,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "tolerance": 1e-08,
+      "max_iterations": 400,
+      "omega": 1
+     }
+    },
+    {
+     "title": "Two hot edges",
+     "description": "Top at 100° and left at 50°, a finer \\(4\\times4\\) grid. Heat flows in from two sides.",
+     "input": {
+      "m": 4,
+      "top": 100,
+      "bottom": 0,
+      "left": 50,
+      "right": 0,
+      "tolerance": 1e-08,
+      "max_iterations": 400,
+      "omega": 1
+     }
+    },
+    {
+     "title": "Faster with over-relaxation",
+     "description": "A \\(5\\times5\\) grid with \\(\\omega=1.5\\). Compare the number of sweeps with the same plate at \\(\\omega=1\\).",
+     "input": {
+      "m": 5,
+      "top": 80,
+      "bottom": 20,
+      "left": 40,
+      "right": 60,
+      "tolerance": 1e-08,
+      "max_iterations": 400,
+      "omega": 1.5
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "The first sweeps",
+     "question": "Top edge 100°, others 0°, a \\(3\\times3\\) grid. Starting from the average edge temperature, fill in the value at the centre node and the largest change for each sweep.",
+     "input": {
+      "m": 3,
+      "top": 100,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "tolerance": 1e-08,
+      "max_iterations": 400,
+      "omega": 1
+     }
+    },
+    {
+     "title": "Two warm edges",
+     "question": "Top 100°, left 50°, others 0°, on a \\(3\\times3\\) grid. Fill in the centre value and the largest change for each sweep.",
+     "input": {
+      "m": 3,
+      "top": 100,
+      "bottom": 0,
+      "left": 50,
+      "right": 0,
+      "tolerance": 1e-08,
+      "max_iterations": 400,
+      "omega": 1
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Solve a 3×3 plate",
+     "description": "Read \\(m\\), the tolerance, the sweep limit and \\(\\omega\\) on the first line, then the four edge temperatures (top, bottom, left, right). Print the \\(m^2\\) interior values row by row.",
+     "input": {
+      "m": 3,
+      "top": 100,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "tolerance": 1e-10,
+      "max_iterations": 400,
+      "omega": 1
+     }
+    },
+    {
+     "title": "Solve a 4×4 plate",
+     "description": "Same input format with \\(m=4\\) and unequal edge temperatures.",
+     "input": {
+      "m": 4,
+      "top": 100,
+      "bottom": 0,
+      "left": 50,
+      "right": 0,
+      "tolerance": 1e-10,
+      "max_iterations": 400,
+      "omega": 1
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What does Laplace’s equation say about a node of the grid?",
+     "options": [
+      "It equals the average of its four neighbours",
+      "It equals the sum of its neighbours",
+      "It equals the largest neighbour",
+      "It is zero"
+     ],
+     "answer": "A",
+     "explanation": "The five-point stencil rearranges to \\(u_{i,j}=\\frac14(\\text{four neighbours})\\)."
+    },
+    {
+     "question": "In the iteration, which values are known from the start?",
+     "options": [
+      "The edge (boundary) values",
+      "The interior values",
+      "The centre only",
+      "None"
+     ],
+     "answer": "A",
+     "explanation": "Dirichlet boundary conditions fix the temperature on every edge."
+    },
+    {
+     "question": "For a square plate with top edge 100° and the other edges 0°, the centre temperature is",
+     "options": [
+      "25°",
+      "50°",
+      "100°",
+      "0°"
+     ],
+     "answer": "A",
+     "explanation": "By symmetry the centre is the average of the four edge temperatures: \\((100+0+0+0)/4=25\\)."
+    },
+    {
+     "question": "What does the maximum principle say?",
+     "options": [
+      "Interior values lie between the smallest and largest boundary values",
+      "The maximum is always at the centre",
+      "The solution is constant",
+      "The edges are the coldest points"
+     ],
+     "answer": "A",
+     "explanation": "A harmonic function has no interior maximum or minimum."
+    },
+    {
+     "question": "Liebmann’s method is the same as",
+     "options": [
+      "Gauss-Seidel iteration on the grid",
+      "Newton–Raphson",
+      "Simpson’s rule",
+      "Euler’s method"
+     ],
+     "answer": "A",
+     "explanation": "Each node is updated in turn using the newest neighbour values."
+    },
+    {
+     "question": "What does an over-relaxation factor \\(\\omega\\) between 1 and 2 do?",
+     "options": [
+      "Speeds up convergence when chosen well",
+      "Makes the equation nonlinear",
+      "Changes the boundary values",
+      "Always slows convergence"
+     ],
+     "answer": "A",
+     "explanation": "It pushes each update slightly beyond the average, which can reduce the number of sweeps."
+    }
+   ]
+  }
+ ]
+}

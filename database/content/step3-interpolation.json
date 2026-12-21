@@ -1,0 +1,760 @@
+{
+ "methods": [
+  {
+   "key": "newton_forward",
+   "name": "Newton’s Forward Difference Interpolation",
+   "category": "Interpolation",
+   "sort_order": 20,
+   "formula": "P(x) = y₀ + uΔy₀ + u(u−1)/2!·Δ²y₀ + …",
+   "formula_tex": "P(x)=y_0+u\\Delta y_0+\\frac{u(u-1)}{2!}\\Delta^2y_0+\\cdots",
+   "theory": "Interpolation estimates the value of a function between known data points. Newton’s forward difference formula does it for equally spaced x values using a table of differences. Subtract each y from the next one to get the first differences \\(\\Delta y\\), subtract those to get \\(\\Delta^2y\\), and continue until one entry is left. The top row of that table, \\(y_0,\\Delta y_0,\\Delta^2y_0,\\dots\\), together with the position \\(u=(x-x_0)/h\\) of the target, rebuilds the unique polynomial that passes through all the points. The formula works best near the start of the table, where the forward differences are the most accurate.",
+   "algorithm": [
+    {
+     "title": "Check the spacing",
+     "explanation": "The x values must increase by the same step \\(h\\) each time.",
+     "math": "x_{i+1}-x_i=h"
+    },
+    {
+     "title": "Build the difference table",
+     "explanation": "Subtract neighbouring y values, then repeat on each new column.",
+     "math": "\\Delta^{k}y_i=\\Delta^{k-1}y_{i+1}-\\Delta^{k-1}y_i"
+    },
+    {
+     "title": "Locate the target",
+     "explanation": "Count how many steps the target is beyond the first point.",
+     "math": "u=\\frac{x-x_0}{h}"
+    },
+    {
+     "title": "Compute each term",
+     "explanation": "Multiply the top-row difference by the matching product of \\(u\\), divided by \\(k!\\).",
+     "math": "\\frac{u(u-1)\\cdots(u-k+1)}{k!}\\,\\Delta^{k}y_0"
+    },
+    {
+     "title": "Add the terms",
+     "explanation": "The running total is the estimate. A shrinking last term is a good sign.",
+     "math": "P(x)=\\sum_{k=0}^{n}\\binom{u}{k}\\Delta^{k}y_0"
+    },
+    {
+     "title": "Judge the result",
+     "explanation": "A target inside the table is interpolation; outside it is extrapolation and less reliable.",
+     "math": "x_0\\le x\\le x_n"
+    }
+   ],
+   "applications": [
+    "Fill in a missing entry in a census, actuarial or steam table whose entries are evenly spaced.",
+    "Estimate a sensor reading between two logged times when readings are taken at a fixed interval."
+   ],
+   "stepwise_explanation": "The difference table is a record of how fast the data are changing, and how fast that change is changing. If the data come from a polynomial of degree \\(n\\), the \\(n\\)th differences are constant, which is why \\(n+1\\) points are enough to pin it down. The formula then walks from the first point to the target one correction at a time: the first-difference term slopes toward the target, the second-difference term bends the path, and so on.",
+   "convergence": "With \\(n+1\\) points the estimate is exact for any polynomial of degree \\(n\\) or lower. For other functions the error is about \\(\\frac{u(u-1)\\cdots(u-n)}{(n+1)!}h^{n+1}f^{(n+1)}(\\xi)\\), so it is smallest when the target sits near \\(x_0\\) and when \\(h\\) is small.",
+   "lesson_input": {
+    "xs": "0 1 2 3 4",
+    "ys": "1 2 9 28 65",
+    "x": 0.5
+   },
+   "examples": [
+    {
+     "title": "Cubic table",
+     "description": "Data from \\(f(x)=x^3+1\\). Because the data are cubic, the estimate at \\(x=0.5\\) is exact: \\(1.125\\).",
+     "input": {
+      "xs": "0 1 2 3 4",
+      "ys": "1 2 9 28 65",
+      "x": 0.5
+     }
+    },
+    {
+     "title": "Sine table",
+     "description": "Estimate \\(\\sin(0.25)\\) from five values. The exact value is about 0.2474.",
+     "input": {
+      "xs": "0 0.5 1 1.5 2",
+      "ys": "0 0.4794 0.8415 0.9975 0.9093",
+      "x": 0.25
+     }
+    },
+    {
+     "title": "Census table",
+     "description": "Population (millions) every ten years. Estimate 1955.",
+     "input": {
+      "xs": "1950 1960 1970 1980 1990",
+      "ys": "151 179 203 227 249",
+      "x": 1955
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Four points of a cubic",
+     "question": "Fill in the forward differences for the table and the estimate will follow.",
+     "input": {
+      "xs": "0 1 2 3",
+      "ys": "1 2 9 28",
+      "x": 0.5
+     }
+    },
+    {
+     "title": "Cubes",
+     "question": "Fill in the forward differences for the values of \\(x^3\\).",
+     "input": {
+      "xs": "1 2 3 4",
+      "ys": "1 8 27 64",
+      "x": 1.5
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Estimate with forward differences",
+     "description": "Read \\(n\\), the x values, the y values and the target. Build the differences and print the estimate.",
+     "input": {
+      "xs": "0 1 2 3 4",
+      "ys": "1 2 9 28 65",
+      "x": 0.5
+     }
+    },
+    {
+     "title": "Sine table",
+     "description": "Same format with a sine table.",
+     "input": {
+      "xs": "0 0.5 1 1.5 2",
+      "ys": "0 0.4794 0.8415 0.9975 0.9093",
+      "x": 0.25
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "Which condition must the x values satisfy for Newton’s forward formula?",
+     "options": [
+      "They must be equally spaced",
+      "They must be integers",
+      "They must be decreasing",
+      "They must include zero"
+     ],
+     "answer": "A",
+     "explanation": "The formula is built on a constant step \\(h\\); for uneven spacing use divided differences."
+    },
+    {
+     "question": "The first forward difference \\(\\Delta y_0\\) equals",
+     "options": [
+      "\\(y_1-y_0\\)",
+      "\\(y_0-y_1\\)",
+      "\\(y_1+y_0\\)",
+      "\\(\\frac{y_1-y_0}{2}\\)"
+     ],
+     "answer": "A",
+     "explanation": "\\(\\Delta\\) subtracts the current entry from the next one."
+    },
+    {
+     "question": "With \\(x_0=10\\), \\(h=2\\) and target \\(x=13\\), what is \\(u\\)?",
+     "options": [
+      "1.5",
+      "3",
+      "0.5",
+      "6.5"
+     ],
+     "answer": "A",
+     "explanation": "\\(u=\\frac{13-10}{2}=1.5\\)."
+    },
+    {
+     "question": "For data from a cubic polynomial, which differences are constant?",
+     "options": [
+      "The first",
+      "The second",
+      "The third",
+      "The fourth"
+     ],
+     "answer": "C",
+     "explanation": "The \\(n\\)th difference of a degree-\\(n\\) polynomial is constant."
+    },
+    {
+     "question": "Where does the forward formula usually perform best?",
+     "options": [
+      "Near the start of the table",
+      "Near the end of the table",
+      "Far outside the table",
+      "Only at the middle point"
+     ],
+     "answer": "A",
+     "explanation": "The terms use differences from the top row and grow in size as \\(u\\) increases."
+    },
+    {
+     "question": "How many points are needed to fit a degree-4 polynomial exactly?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     "answer": "B",
+     "explanation": "A polynomial of degree \\(n\\) is determined by \\(n+1\\) points."
+    }
+   ]
+  },
+  {
+   "key": "newton_backward",
+   "name": "Newton’s Backward Difference Interpolation",
+   "category": "Interpolation",
+   "sort_order": 21,
+   "formula": "P(x) = yₙ + v∇yₙ + v(v+1)/2!·∇²yₙ + …",
+   "formula_tex": "P(x)=y_n+v\\nabla y_n+\\frac{v(v+1)}{2!}\\nabla^2y_n+\\cdots",
+   "theory": "Newton’s backward difference formula is the mirror image of the forward formula. It uses the same table of differences, but reads the entries along the last row and measures the target from the last point: \\(v=(x-x_n)/h\\), which is zero at the last point and negative inside the table. Since it begins from the end of the table, it is the natural choice for estimating values near the end of a data set, or just beyond it, where the forward formula would have to take its largest steps. Both formulas describe the same polynomial; they are two ways to write it.",
+   "algorithm": [
+    {
+     "title": "Check the spacing",
+     "explanation": "The x values must be equally spaced with step \\(h\\).",
+     "math": "x_{i+1}-x_i=h"
+    },
+    {
+     "title": "Build the difference table",
+     "explanation": "Backward differences subtract each y from the one that follows it, so \\(\\nabla y_i=y_i-y_{i-1}\\).",
+     "math": "\\nabla^{k}y_i=\\nabla^{k-1}y_i-\\nabla^{k-1}y_{i-1}"
+    },
+    {
+     "title": "Locate the target",
+     "explanation": "Measure from the last point; the result is usually negative.",
+     "math": "v=\\frac{x-x_n}{h}"
+    },
+    {
+     "title": "Compute each term",
+     "explanation": "Use the entries on the last diagonal of the table, multiplied by the matching product of \\(v\\).",
+     "math": "\\frac{v(v+1)\\cdots(v+k-1)}{k!}\\,\\nabla^{k}y_n"
+    },
+    {
+     "title": "Add the terms",
+     "explanation": "The sum is the estimate.",
+     "math": "P(x)=\\sum_{k=0}^{n}\\frac{v(v+1)\\cdots(v+k-1)}{k!}\\nabla^{k}y_n"
+    },
+    {
+     "title": "Compare with forward",
+     "explanation": "Both formulas give the same polynomial, so with all the points they give the same estimate.",
+     "math": "P_{\\text{forward}}(x)=P_{\\text{backward}}(x)"
+    }
+   ],
+   "applications": [
+    "Estimate the latest value between two recent readings in a time series, such as the current price between two quotes.",
+    "Extend a table of tide or temperature records slightly beyond its final entry."
+   ],
+   "stepwise_explanation": "The forward formula walks from the first point; the backward formula walks from the last. If you want a value close to the end of the table, walking forward means a large \\(u\\) and large products; walking backward means a small \\(v\\) and small products. Same polynomial, smaller arithmetic, and a smaller truncation error because the error term contains the same factors.",
+   "convergence": "The error term is \\(\\frac{v(v+1)\\cdots(v+n)}{(n+1)!}h^{n+1}f^{(n+1)}(\\xi)\\). It is smallest for targets near \\(x_n\\). Extrapolating beyond the end makes \\(|v|\\) positive and the products grow quickly, so the estimate loses reliability.",
+   "lesson_input": {
+    "xs": "0 1 2 3 4",
+    "ys": "1 2 9 28 65",
+    "x": 3.5
+   },
+   "examples": [
+    {
+     "title": "Cubic table",
+     "description": "Data from \\(f(x)=x^3+1\\). The estimate at \\(x=3.5\\) is exact: \\(43.875\\).",
+     "input": {
+      "xs": "0 1 2 3 4",
+      "ys": "1 2 9 28 65",
+      "x": 3.5
+     }
+    },
+    {
+     "title": "Sine table",
+     "description": "Estimate \\(\\sin(1.75)\\) near the end of a sine table. The exact value is about 0.9839.",
+     "input": {
+      "xs": "0 0.5 1 1.5 2",
+      "ys": "0 0.4794 0.8415 0.9975 0.9093",
+      "x": 1.75
+     }
+    },
+    {
+     "title": "Census table",
+     "description": "Estimate the 1985 population from the last rows of the census table.",
+     "input": {
+      "xs": "1950 1960 1970 1980 1990",
+      "ys": "151 179 203 227 249",
+      "x": 1985
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Four points of a cubic",
+     "question": "Fill in the backward differences of the table.",
+     "input": {
+      "xs": "0 1 2 3",
+      "ys": "1 2 9 28",
+      "x": 2.5
+     }
+    },
+    {
+     "title": "Cubes",
+     "question": "Fill in the backward differences for the values of \\(x^3\\).",
+     "input": {
+      "xs": "1 2 3 4",
+      "ys": "1 8 27 64",
+      "x": 3.5
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Estimate with backward differences",
+     "description": "Read \\(n\\), the x values, the y values and the target. Print the backward-difference estimate.",
+     "input": {
+      "xs": "0 1 2 3 4",
+      "ys": "1 2 9 28 65",
+      "x": 3.5
+     }
+    },
+    {
+     "title": "Sine table",
+     "description": "Same format with a sine table.",
+     "input": {
+      "xs": "0 0.5 1 1.5 2",
+      "ys": "0 0.4794 0.8415 0.9975 0.9093",
+      "x": 1.75
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What does \\(\\nabla y_n\\) equal?",
+     "options": [
+      "\\(y_n-y_{n-1}\\)",
+      "\\(y_{n+1}-y_n\\)",
+      "\\(y_{n-1}-y_n\\)",
+      "\\(y_n+y_{n-1}\\)"
+     ],
+     "answer": "A",
+     "explanation": "The backward difference subtracts the previous entry from the current one."
+    },
+    {
+     "question": "For \\(x_n=4\\), \\(h=1\\) and target \\(x=3.5\\), what is \\(v\\)?",
+     "options": [
+      "−0.5",
+      "0.5",
+      "−3.5",
+      "3.5"
+     ],
+     "answer": "A",
+     "explanation": "\\(v=\\frac{3.5-4}{1}=-0.5\\)."
+    },
+    {
+     "question": "When is the backward formula preferred?",
+     "options": [
+      "For targets near the end of the table",
+      "For targets near the start",
+      "For unevenly spaced data",
+      "Never; it is less accurate"
+     ],
+     "answer": "A",
+     "explanation": "It starts at \\(y_n\\), so targets near the end need only small corrections."
+    },
+    {
+     "question": "Which entries of the difference table does the backward formula use?",
+     "options": [
+      "The last diagonal (bottom entries)",
+      "The top row",
+      "Only the first column",
+      "The middle entries"
+     ],
+     "answer": "A",
+     "explanation": "It uses \\(y_n,\\nabla y_n,\\nabla^2y_n,\\dots\\) along the bottom."
+    },
+    {
+     "question": "Compared with the forward formula using the same points, the backward formula gives",
+     "options": [
+      "The same polynomial",
+      "A polynomial of higher degree",
+      "A polynomial of lower degree",
+      "A different value at every point"
+     ],
+     "answer": "A",
+     "explanation": "Both pass through all the data points and the polynomial through them is unique."
+    },
+    {
+     "question": "The parameter \\(v\\) is zero at",
+     "options": [
+      "The last data point",
+      "The first data point",
+      "The midpoint",
+      "Every data point"
+     ],
+     "answer": "A",
+     "explanation": "\\(v=(x-x_n)/h\\) vanishes when \\(x=x_n\\)."
+    }
+   ]
+  },
+  {
+   "key": "newton_divided",
+   "name": "Newton’s Divided Difference Interpolation",
+   "category": "Interpolation",
+   "sort_order": 22,
+   "formula": "P(x) = f[x₀] + f[x₀,x₁](x−x₀) + …",
+   "formula_tex": "P(x)=f[x_0]+f[x_0,x_1](x-x_0)+f[x_0,x_1,x_2](x-x_0)(x-x_1)+\\cdots",
+   "theory": "Divided differences extend Newton’s idea to data with uneven spacing. The first divided difference of two points is the slope between them, \\(f[x_0,x_1]=\\frac{y_1-y_0}{x_1-x_0}\\), and each higher order divides the difference of two lower-order entries by the width of x values they span. The top row of the table gives the coefficients of a Newton polynomial. A useful property is that adding a new data point only adds one more term and one more table entry; everything already calculated stays valid. That makes the method the standard way to build an interpolating polynomial incrementally.",
+   "algorithm": [
+    {
+     "title": "List the points",
+     "explanation": "Any distinct x values work, in any order.",
+     "math": "(x_0,y_0),\\dots,(x_n,y_n)"
+    },
+    {
+     "title": "Start the table",
+     "explanation": "The zeroth-order divided differences are the y values.",
+     "math": "f[x_i]=y_i"
+    },
+    {
+     "title": "Divide the differences",
+     "explanation": "Subtract neighbouring entries and divide by the span of x.",
+     "math": "f[x_i,\\dots,x_{i+k}]=\\frac{f[x_{i+1},\\dots,x_{i+k}]-f[x_i,\\dots,x_{i+k-1}]}{x_{i+k}-x_i}"
+    },
+    {
+     "title": "Read the coefficients",
+     "explanation": "The first entry of every column is a coefficient of the Newton polynomial.",
+     "math": "c_k=f[x_0,\\dots,x_k]"
+    },
+    {
+     "title": "Form the products",
+     "explanation": "Multiply each coefficient by the product of \\((x-x_j)\\) for the earlier nodes.",
+     "math": "\\prod_{j<k}(x-x_j)"
+    },
+    {
+     "title": "Add the terms",
+     "explanation": "The running total is the estimate, and the last term shows how much the final point changed it.",
+     "math": "P(x)=\\sum_{k=0}^{n}c_k\\prod_{j<k}(x-x_j)"
+    }
+   ],
+   "applications": [
+    "Fit a smooth curve through survey measurements taken at irregular distances.",
+    "Build an interpolating polynomial while data arrive one at a time, adding a term for each new reading."
+   ],
+   "stepwise_explanation": "Think of each divided difference as an estimate of a derivative: first order estimates \\(f^{\\prime}\\), second order estimates \\(f^{\\prime\\prime}/2\\), and so on. That is why the table of a smooth function shows entries that settle toward a pattern. The Newton form is nested, so it can be evaluated like a Horner polynomial with one multiplication and one addition per term.",
+   "convergence": "The interpolating polynomial is unique, so the order in which you list the points changes the table but not the polynomial or the estimate. The error is \\(f[x_0,\\dots,x_n,x]\\prod(x-x_i)\\), which is small when the target is inside the data and the points are not too far apart. A large number of equally spaced points can oscillate near the ends (Runge’s phenomenon).",
+   "lesson_input": {
+    "xs": "1 2 4 5",
+    "ys": "2 9 65 126",
+    "x": 3
+   },
+   "examples": [
+    {
+     "title": "Four unevenly spaced points",
+     "description": "Points from \\(f(x)=x^3+1\\) at \\(x=1,2,4,5\\). The estimate at \\(x=3\\) is exactly \\(28\\).",
+     "input": {
+      "xs": "1 2 4 5",
+      "ys": "2 9 65 126",
+      "x": 3
+     }
+    },
+    {
+     "title": "Cubic polynomial",
+     "description": "Points from \\(x^3+x\\) at \\(x=0,1,3,4\\). The estimate at \\(x=2\\) is exactly \\(10\\).",
+     "input": {
+      "xs": "0 1 3 4",
+      "ys": "0 2 30 68",
+      "x": 2
+     }
+    },
+    {
+     "title": "Temperature readings",
+     "description": "Readings taken at irregular times; estimate the value at 25.",
+     "input": {
+      "xs": "10 20 35 50",
+      "ys": "4.2 9.1 18.5 31.2",
+      "x": 25
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Three points of a parabola",
+     "question": "Fill in the divided differences for points from \\(y=x^2+1\\).",
+     "input": {
+      "xs": "1 3 4",
+      "ys": "2 10 17",
+      "x": 2
+     }
+    },
+    {
+     "title": "Four unevenly spaced points",
+     "question": "Fill in the divided-difference table.",
+     "input": {
+      "xs": "1 2 4 5",
+      "ys": "2 9 65 126",
+      "x": 3
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Divided-difference estimate",
+     "description": "Read \\(n\\), the x values, the y values and the target. Print the estimate.",
+     "input": {
+      "xs": "1 2 4 5",
+      "ys": "2 9 65 126",
+      "x": 3
+     }
+    },
+    {
+     "title": "Temperature readings",
+     "description": "Same format with unevenly spaced readings.",
+     "input": {
+      "xs": "10 20 35 50",
+      "ys": "4.2 9.1 18.5 31.2",
+      "x": 25
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What is \\(f[x_0,x_1]\\)?",
+     "options": [
+      "\\(\\frac{y_1-y_0}{x_1-x_0}\\)",
+      "\\(y_1-y_0\\)",
+      "\\(\\frac{y_1+y_0}{2}\\)",
+      "\\(\\frac{x_1-x_0}{y_1-y_0}\\)"
+     ],
+     "answer": "A",
+     "explanation": "The first divided difference is the slope between the two points."
+    },
+    {
+     "question": "What is the main advantage of divided differences over the forward formula?",
+     "options": [
+      "They allow unequal spacing",
+      "They always give lower error",
+      "They need fewer points",
+      "They avoid division"
+     ],
+     "answer": "A",
+     "explanation": "Division by the actual x spans removes the need for constant step size."
+    },
+    {
+     "question": "Adding one more data point to the table",
+     "options": [
+      "Adds one new term; earlier coefficients are unchanged",
+      "Changes every coefficient",
+      "Removes the last term",
+      "Requires starting over"
+     ],
+     "answer": "A",
+     "explanation": "The Newton form is nested, so each new point extends the polynomial."
+    },
+    {
+     "question": "Does the order of the x values change the interpolating polynomial?",
+     "options": [
+      "No, it is unique",
+      "Yes, always",
+      "Only for even n",
+      "Only for negative x"
+     ],
+     "answer": "A",
+     "explanation": "There is exactly one polynomial of degree at most \\(n\\) through \\(n+1\\) distinct points."
+    },
+    {
+     "question": "Which entries of the table are the coefficients?",
+     "options": [
+      "The first entry of each column",
+      "The last entry of each column",
+      "The sum of each column",
+      "The largest entry"
+     ],
+     "answer": "A",
+     "explanation": "The coefficients \\(f[x_0],f[x_0,x_1],\\dots\\) run down the top diagonal."
+    },
+    {
+     "question": "Three points \\((1,2),(3,10),(4,17)\\) lie on \\(y=x^2+1\\). What is \\(f[x_0,x_1,x_2]\\)?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+     ],
+     "answer": "A",
+     "explanation": "The second divided difference of a quadratic is its leading coefficient, here 1."
+    }
+   ]
+  },
+  {
+   "key": "lagrange",
+   "name": "Lagrange Interpolation",
+   "category": "Interpolation",
+   "sort_order": 23,
+   "formula": "P(x) = Σ yᵢ Lᵢ(x)",
+   "formula_tex": "P(x)=\\sum_{i=0}^{n}y_iL_i(x),\\quad L_i(x)=\\prod_{j\\ne i}\\frac{x-x_j}{x_i-x_j}",
+   "theory": "Lagrange interpolation writes the interpolating polynomial directly, without a difference table. For each data point it builds a basis polynomial \\(L_i(x)\\) that equals 1 at \\(x_i\\) and 0 at every other data point, then adds up \\(y_iL_i(x)\\). Because \\(L_i\\) vanishes at all the other nodes, the sum passes through each data point automatically. The nodes may be unevenly spaced and in any order. The formula is simple to state and to code, which makes it the usual first choice for hand calculations with a handful of points and a good way to see why the interpolating polynomial exists.",
+   "algorithm": [
+    {
+     "title": "List the points",
+     "explanation": "Distinct x values in any order.",
+     "math": "(x_0,y_0),\\dots,(x_n,y_n)"
+    },
+    {
+     "title": "Build each basis polynomial",
+     "explanation": "Multiply a factor for every node except \\(x_i\\), and divide by its value at \\(x_i\\) so that \\(L_i(x_i)=1\\).",
+     "math": "L_i(x)=\\prod_{j\\ne i}\\frac{x-x_j}{x_i-x_j}"
+    },
+    {
+     "title": "Evaluate at the target",
+     "explanation": "Substitute the target value into every \\(L_i\\).",
+     "math": "L_i(x^{*})"
+    },
+    {
+     "title": "Weight by the data",
+     "explanation": "Multiply each basis value by its \\(y_i\\).",
+     "math": "y_iL_i(x^{*})"
+    },
+    {
+     "title": "Sum",
+     "explanation": "The total is the estimate.",
+     "math": "P(x^{*})=\\sum_i y_iL_i(x^{*})"
+    },
+    {
+     "title": "Sanity check",
+     "explanation": "The basis values must add up to 1, and at a data point the result must equal its y value.",
+     "math": "\\sum_i L_i(x)=1"
+    }
+   ],
+   "applications": [
+    "Reconstruct a curve from a few measured points when the measurement positions are irregular.",
+    "Derive the weights of numerical integration formulas, which come from integrating the Lagrange basis polynomials."
+   ],
+   "stepwise_explanation": "Each basis polynomial acts like a switch: it is fully on at its own node and off at every other one. The estimate is a mixture of the data values, weighted by how strongly each switch is on at the target. Near a node, that node’s switch dominates and the estimate is close to its y value. Far from all nodes the weights can become large and of mixed sign, which is the source of the wild swings that high-degree interpolation can show.",
+   "convergence": "The error is the same as for Newton’s form, because the polynomial is the same: \\(\\frac{f^{(n+1)}(\\xi)}{(n+1)!}\\prod(x-x_i)\\). Lagrange form is easy to understand but expensive to update: adding a point forces every basis polynomial to be recomputed, whereas Newton’s form adds one term.",
+   "lesson_input": {
+    "xs": "1 2 4",
+    "ys": "1 4 16",
+    "x": 3
+   },
+   "examples": [
+    {
+     "title": "Three points of a parabola",
+     "description": "Points \\((1,1),(2,4),(4,16)\\) from \\(y=x^2\\). The estimate at \\(x=3\\) is exactly \\(9\\).",
+     "input": {
+      "xs": "1 2 4",
+      "ys": "1 4 16",
+      "x": 3
+     }
+    },
+    {
+     "title": "Four points of a cubic",
+     "description": "Points from \\(f(x)=x^3+1\\). The estimate at \\(x=1.5\\) is exactly \\(4.375\\).",
+     "input": {
+      "xs": "0 1 2 3",
+      "ys": "1 2 9 28",
+      "x": 1.5
+     }
+    },
+    {
+     "title": "Irregular measurements",
+     "description": "Four measurements at uneven positions; estimate the value at 6.",
+     "input": {
+      "xs": "2 4 5 7",
+      "ys": "3 5 4 8",
+      "x": 6
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Parabola",
+     "question": "Evaluate each basis polynomial \\(L_i(3)\\) and the weighted terms.",
+     "input": {
+      "xs": "1 2 4",
+      "ys": "1 4 16",
+      "x": 3
+     }
+    },
+    {
+     "title": "Three points",
+     "question": "Points from \\(y=x^2+1\\); evaluate each basis polynomial at \\(x=1\\).",
+     "input": {
+      "xs": "0 2 3",
+      "ys": "1 5 10",
+      "x": 1
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Lagrange estimate",
+     "description": "Read \\(n\\), the x values, the y values and the target. Print the estimate.",
+     "input": {
+      "xs": "1 2 4",
+      "ys": "1 4 16",
+      "x": 3
+     }
+    },
+    {
+     "title": "Four points of a cubic",
+     "description": "Same format with four points.",
+     "input": {
+      "xs": "0 1 2 3",
+      "ys": "1 2 9 28",
+      "x": 1.5
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What is \\(L_i(x_i)\\)?",
+     "options": [
+      "1",
+      "0",
+      "\\(y_i\\)",
+      "\\(x_i\\)"
+     ],
+     "answer": "A",
+     "explanation": "Each basis polynomial equals 1 at its own node."
+    },
+    {
+     "question": "What is \\(L_i(x_j)\\) when \\(j\\ne i\\)?",
+     "options": [
+      "0",
+      "1",
+      "\\(y_j\\)",
+      "Undefined"
+     ],
+     "answer": "A",
+     "explanation": "The factor \\((x-x_j)\\) in the numerator is zero at \\(x=x_j\\)."
+    },
+    {
+     "question": "What does \\(\\sum_i L_i(x)\\) equal for any \\(x\\)?",
+     "options": [
+      "1",
+      "0",
+      "\\(x\\)",
+      "\\(n\\)"
+     ],
+     "answer": "A",
+     "explanation": "Interpolating the constant function 1 returns 1, so the basis polynomials sum to 1."
+    },
+    {
+     "question": "What is the highest possible degree of the polynomial through \\(n+1\\) points?",
+     "options": [
+      "\\(n\\)",
+      "\\(n+1\\)",
+      "\\(n-1\\)",
+      "\\(2n\\)"
+     ],
+     "answer": "A",
+     "explanation": "Each \\(L_i\\) has \\(n\\) factors, so the degree is at most \\(n\\)."
+    },
+    {
+     "question": "Nodes \\(x=1,2,4\\) and target \\(x=3\\). What is the basis value for the node \\(x=2\\)?",
+     "options": [
+      "1",
+      "0.5",
+      "−0.5",
+      "2"
+     ],
+     "answer": "A",
+     "explanation": "\\(L(3)=\\frac{(3-1)(3-4)}{(2-1)(2-4)}=\\frac{-2}{-2}=1\\). The other two basis values are \\(-\\frac13\\) and \\(\\frac13\\), and all three add up to 1."
+    },
+    {
+     "question": "Why is Newton’s form preferred when points are added one at a time?",
+     "options": [
+      "It only adds a term; Lagrange recomputes every basis polynomial",
+      "It is more accurate",
+      "It uses fewer data",
+      "Lagrange cannot handle new points"
+     ],
+     "answer": "A",
+     "explanation": "Adding a node changes every Lagrange basis polynomial."
+    }
+   ]
+  }
+ ]
+}

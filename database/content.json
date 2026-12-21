@@ -1,0 +1,343 @@
+{
+    "methods": [
+        {
+            "key": "bisection",
+            "name": "Bisection",
+            "formula": "xₙ = aₙ + (bₙ − aₙ)/2",
+            "theory": "Bisection finds a real zero by repeatedly halving an interval. Start with a continuous function on [a, b] whose endpoint values have opposite signs. The intermediate value theorem guarantees at least one root inside that interval. Evaluate the midpoint, keep the half with the sign change, and repeat. The method needs no derivative and is predictable, although it usually takes more evaluations than Newton–Raphson. A sign change alone is not sufficient when the function is discontinuous: \\(\\frac{1}{x}\\) changes sign across zero but has no zero there. Inspect the function and its domain before choosing your bracket.",
+            "algorithm": [
+                {
+                    "title": "Validate the interval",
+                    "explanation": "Choose a continuous function and two endpoints with opposite signs. Check exact endpoint roots first.",
+                    "math": "f(a)f(b)<0"
+                },
+                {
+                    "title": "Bisect the bracket",
+                    "explanation": "The midpoint splits the current bracket into two equal halves.",
+                    "math": "x_n=\\frac{a_n+b_n}{2}"
+                },
+                {
+                    "title": "Evaluate the midpoint",
+                    "explanation": "Substitute the midpoint into the original function and record its sign.",
+                    "math": "f(x_n)"
+                },
+                {
+                    "title": "Keep the sign change",
+                    "explanation": "If f(a) and f(x) have opposite signs, set b = x. Otherwise set a = x. Continuity keeps a root in the retained interval.",
+                    "math": "[a,b]\\leftarrow[a,x_n]\\quad\\text{or}\\quad[x_n,b]"
+                },
+                {
+                    "title": "Measure the error",
+                    "explanation": "The current half-width bounds the distance from the midpoint to a bracketed root.",
+                    "math": "\\varepsilon_n=\\frac{b_n-a_n}{2}"
+                },
+                {
+                    "title": "Decide whether to stop",
+                    "explanation": "Accept an exact zero. Otherwise require both the residual and the scaled error test to pass; report the iteration limit if they do not.",
+                    "math": "|f(x_n)|\\leq\\tau,\\quad\\varepsilon_n\\leq\\tau\\max(1,|x_n|)"
+                }
+            ],
+            "applications": [
+                "Find an interest rate that makes a cash-flow balance zero when you can bracket the rate.",
+                "Locate an equilibrium temperature where a continuous heat-balance function crosses zero."
+            ],
+            "stepwise_explanation": "For \\(f(x)=x^3-x-2\\), start with \\(a=1\\), \\(b=2\\). The endpoint values are \\(f(1)=-2\\) and \\(f(2)=4\\). The first midpoint is \\[x_1=\\frac{1+2}{2}=1.5.\\] Since \\(f(1.5)=-0.125\\), retain \\([1.5,2]\\). The next midpoint is \\(1.75\\); its positive value means the next bracket is \\([1.5,1.75]\\). Continue toward the root near \\(1.5213797\\).",
+            "convergence": "Linear convergence. At the n-th midpoint the guaranteed root-error bound is \\(\\frac{b_0-a_0}{2^n}\\), assuming a continuous function and a valid bracket. The table’s error column is the current half-width.",
+            "questions": [
+                {
+                    "question": "Which conditions guarantee a root in a Bisection interval?",
+                    "options": [
+                        "Continuity and opposite endpoint signs",
+                        "A positive derivative only",
+                        "Equal endpoint signs",
+                        "A very small interval only"
+                    ],
+                    "answer": "A",
+                    "explanation": "The intermediate value theorem applies to a continuous function whose endpoint values straddle zero."
+                },
+                {
+                    "question": "What is the Bisection estimate for [2, 6]?",
+                    "options": [
+                        "2",
+                        "3",
+                        "4",
+                        "6"
+                    ],
+                    "answer": "C",
+                    "explanation": "The midpoint is \\(2+\\frac{6-2}{2}=4\\)."
+                },
+                {
+                    "question": "Which interval brackets a positive root of x² − 2?",
+                    "options": [
+                        "[2, 3]",
+                        "[1, 2]",
+                        "[3, 4]",
+                        "[−1, 1]"
+                    ],
+                    "answer": "B",
+                    "explanation": "f(1) = −1 and f(2) = 2 have opposite signs."
+                },
+                {
+                    "question": "After four bracket updates, what fraction of the original width remains?",
+                    "options": [
+                        "\\(\\frac{1}{4}\\)",
+                        "\\(\\frac{1}{8}\\)",
+                        "\\(\\frac{1}{16}\\)",
+                        "\\(\\frac{1}{32}\\)"
+                    ],
+                    "answer": "C",
+                    "explanation": "Each update halves the bracket, so four updates leave \\(\\frac{1}{2^4}=\\frac{1}{16}\\)."
+                },
+                {
+                    "question": "If f(a) and f(b) have the same sign, what can you conclude?",
+                    "options": [
+                        "There are no roots anywhere",
+                        "The function is discontinuous",
+                        "The root is exactly the midpoint",
+                        "This bracket does not meet the sign-change requirement"
+                    ],
+                    "answer": "D",
+                    "explanation": "The test does not rule out roots. For example, x² − 1 has two roots in [−2, 2], even though both endpoint values are positive."
+                },
+                {
+                    "question": "With original width L, the n-th midpoint error bound is:",
+                    "options": [
+                        "\\(\\frac{L}{2^n}\\)",
+                        "\\(\\frac{L}{n}\\)",
+                        "L²",
+                        "\\(\\frac{nL}{2}\\)"
+                    ],
+                    "answer": "A",
+                    "explanation": "Before the n-th midpoint, the width is \\(\\frac{L}{2^{n-1}}\\). The midpoint is within half that width of a bracketed root."
+                }
+            ],
+            "formula_tex": "x_n=\\frac{a_n+b_n}{2}"
+        },
+        {
+            "key": "newton",
+            "name": "Newton-Raphson",
+            "formula": "xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)",
+            "theory": "Newton–Raphson follows the tangent line from a current guess to its intersection with the x-axis. That intersection becomes the next guess. Near a simple root, a good starting point and a smooth function can make the method converge very quickly. It does not preserve a bracket: a poor guess can move outside the domain, enter a cycle or diverge. A zero or undefined derivative prevents the usual update. ABnexus differentiates the parsed expression automatically unless you supply a derivative. If you enter one yourself, you are responsible for making it mathematically correct. Automatic differentiation here evaluates the chain rule, not a finite-difference estimate.",
+            "algorithm": [
+                {
+                    "title": "Choose a starting value",
+                    "explanation": "Choose a guess in the function’s domain, ideally close to the expected root.",
+                    "math": "x_0"
+                },
+                {
+                    "title": "Evaluate the slope",
+                    "explanation": "Calculate the function and its derivative at the current guess. Stop if a non-root has a zero or undefined derivative.",
+                    "math": "f(x_n),\\quad f^{\\prime}(x_n)"
+                },
+                {
+                    "title": "Follow the tangent",
+                    "explanation": "The tangent line’s intersection with the x-axis gives the next estimate.",
+                    "math": "x_{n+1}=x_n-\\frac{f(x_n)}{f^{\\prime}(x_n)}"
+                },
+                {
+                    "title": "Measure the change",
+                    "explanation": "Calculate the absolute step and evaluate the new residual. A small step alone is not enough.",
+                    "math": "\\varepsilon_n=|x_{n+1}-x_n|,\\quad|f(x_{n+1})|"
+                },
+                {
+                    "title": "Check convergence",
+                    "explanation": "Accept an exact zero, or require the residual and scaled step tests to pass.",
+                    "math": "|f(x_{n+1})|\\leq\\tau,\\quad\\varepsilon_n\\leq\\tau\\max(1,|x_{n+1}|)"
+                },
+                {
+                    "title": "Repeat carefully",
+                    "explanation": "Use the new estimate as the next current value. Report domain errors, divergence, stagnation or the iteration limit.",
+                    "math": "x_n\\leftarrow x_{n+1}"
+                }
+            ],
+            "applications": [
+                "Estimate a nonlinear circuit operating point from a reasonable initial voltage.",
+                "Invert a smooth calibration formula when an approximate measurement already gives a useful starting point."
+            ],
+            "stepwise_explanation": "For \\(f(x)=x^2-2\\), choose \\(x_0=1\\). Then \\(f(1)=-1\\) and \\(f^{\\prime}(1)=2\\). The tangent update is \\[x_1=1-\\frac{-1}{2}=1.5.\\] The next update gives \\(x_2\\approx1.4166667\\), then \\(x_3\\approx1.4142157\\). Both the step and residual shrink rapidly near \\(\\sqrt{2}\\).",
+            "convergence": "Locally quadratic for a sufficiently smooth function at a simple root, with a close enough initial guess and nonzero derivative. Repeated roots generally reduce the rate. The error column is |xₙ₊₁ − xₙ|, an estimate of progress, not a guaranteed root-error bound.",
+            "questions": [
+                {
+                    "question": "Which formula defines Newton–Raphson?",
+                    "options": [
+                        "x + f(x)",
+                        "\\(x-\\frac{f(x)}{f'(x)}\\)",
+                        "\\(\\frac{a+b}{2}\\)",
+                        "\\(\\frac{f(x)}{x}\\)"
+                    ],
+                    "answer": "B",
+                    "explanation": "The x-intercept of the tangent line gives \\(x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}\\)."
+                },
+                {
+                    "question": "What prevents the usual Newton update at a non-root?",
+                    "options": [
+                        "A positive function value",
+                        "A negative guess",
+                        "A zero derivative",
+                        "A tolerance of 0.000001"
+                    ],
+                    "answer": "C",
+                    "explanation": "Division by a zero derivative is undefined. Choose a different starting point or a suitable different method."
+                },
+                {
+                    "question": "Near a smooth simple root, with a sufficiently close guess, Newton convergence is usually:",
+                    "options": [
+                        "Quadratic",
+                        "Always linear",
+                        "Always divergent",
+                        "Independent of the derivative"
+                    ],
+                    "answer": "A",
+                    "explanation": "Under the usual smoothness and nonzero-derivative assumptions, the next error is approximately proportional to the square of the current error."
+                },
+                {
+                    "question": "For x² − 2 from x₀ = 1, what is x₁?",
+                    "options": [
+                        "1",
+                        "2",
+                        "0.5",
+                        "1.5"
+                    ],
+                    "answer": "D",
+                    "explanation": "f(1) = −1 and f′(1) = 2, so \\(x_1=1-\\frac{-1}{2}=1.5\\)."
+                },
+                {
+                    "question": "Does standard Newton–Raphson preserve a bracket?",
+                    "options": [
+                        "Always",
+                        "No; an update can leave the interval",
+                        "Only for negative guesses",
+                        "Only when a derivative is supplied"
+                    ],
+                    "answer": "B",
+                    "explanation": "The tangent update is unconstrained; it can leave a domain or interval."
+                },
+                {
+                    "question": "A repeated root can cause standard Newton convergence to:",
+                    "options": [
+                        "Become exact in one step",
+                        "Need no derivative",
+                        "Become only linear",
+                        "Always fail"
+                    ],
+                    "answer": "C",
+                    "explanation": "At repeated roots the usual quadratic convergence generally degrades to linear convergence."
+                }
+            ],
+            "formula_tex": "x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}"
+        },
+        {
+            "key": "false_position",
+            "name": "False Position",
+            "formula": "xₙ = aₙ − f(aₙ)(bₙ − aₙ)/(f(bₙ) − f(aₙ))",
+            "theory": "False Position, also called regula falsi, joins the two endpoint function values with a straight line and uses its x-intercept as the next estimate. Like Bisection, it requires continuity and an interval with opposite endpoint signs. It keeps the sign-changing bracket after every update. Unlike the secant method, it does not simply keep the last two guesses. The weighted intercept can approach a root faster than a midpoint on some functions, but one endpoint can remain fixed for many iterations and cause slow progress. This project implements classical False Position; modified variants such as Illinois are different algorithms.",
+            "algorithm": [
+                {
+                    "title": "Validate the bracket",
+                    "explanation": "Use a continuous function with opposite signs at the endpoints. Accept an exact endpoint root first.",
+                    "math": "f(a)f(b)<0"
+                },
+                {
+                    "title": "Draw the secant",
+                    "explanation": "Join the two endpoint values with a straight line. Its slope comes from the change in function value over the bracket width.",
+                    "math": "m=\\frac{f(b)-f(a)}{b-a}"
+                },
+                {
+                    "title": "Find the intercept",
+                    "explanation": "Take the secant line’s x-intercept as the next estimate.",
+                    "math": "x_n=a_n-\\frac{f(a_n)(b_n-a_n)}{f(b_n)-f(a_n)}"
+                },
+                {
+                    "title": "Retain a valid bracket",
+                    "explanation": "Evaluate f(x). Replace the endpoint whose function value has the same sign as f(x).",
+                    "math": "f(a)f(x_n)<0\\Rightarrow b\\leftarrow x_n"
+                },
+                {
+                    "title": "Measure progress",
+                    "explanation": "Use the change between consecutive estimates. In the first row, use the initial bracket width.",
+                    "math": "\\varepsilon_n=|x_n-x_{n-1}|"
+                },
+                {
+                    "title": "Check the stopping rule",
+                    "explanation": "Accept an exact zero, or require both residual and scaled step tolerances. One endpoint can remain fixed and slow convergence.",
+                    "math": "|f(x_n)|\\leq\\tau,\\quad\\varepsilon_n\\leq\\tau\\max(1,|x_n|)"
+                }
+            ],
+            "applications": [
+                "Solve a monotonic engineering balance when derivatives are inconvenient to calculate.",
+                "Estimate a parameter inside a known feasible range while retaining a valid sign-changing bracket."
+            ],
+            "stepwise_explanation": "For \\(f(x)=x^3-x-2\\) on \\([1,2]\\), the endpoint values are \\(-2\\) and \\(4\\). The first secant intercept is \\[x_1=1-\\frac{(-2)(2-1)}{4-(-2)}\\approx1.3333333.\\] Its function value is negative, so replace the lower endpoint. The next estimate is about \\(1.4626866\\). The right endpoint can stay fixed while estimates approach \\(1.5213797\\).",
+            "convergence": "Usually linear near the root and can be slow when one endpoint remains fixed. The error column is the change between consecutive estimates; the first row uses the initial bracket width. This step is not a general guaranteed root-error bound.",
+            "questions": [
+                {
+                    "question": "False Position uses which next estimate?",
+                    "options": [
+                        "The midpoint",
+                        "A random point",
+                        "The endpoint secant line’s x-intercept",
+                        "The derivative at a"
+                    ],
+                    "answer": "C",
+                    "explanation": "The secant line connects (a, f(a)) and (b, f(b)); its intercept supplies the estimate."
+                },
+                {
+                    "question": "After a False Position update, which interval is retained?",
+                    "options": [
+                        "The sign-changing bracket",
+                        "Always [a, x]",
+                        "Always [x, b]",
+                        "The two most recent estimates regardless of signs"
+                    ],
+                    "answer": "A",
+                    "explanation": "Replace the endpoint having the same function-value sign as the new estimate."
+                },
+                {
+                    "question": "How does classical False Position differ from the secant method?",
+                    "options": [
+                        "It always uses a derivative",
+                        "It preserves a sign-changing bracket",
+                        "It only solves polynomials",
+                        "It always halves the interval"
+                    ],
+                    "answer": "B",
+                    "explanation": "Secant normally keeps the latest two estimates. False Position keeps endpoints that preserve a sign change."
+                },
+                {
+                    "question": "What can make False Position converge slowly?",
+                    "options": [
+                        "Using real numbers",
+                        "A nonzero residual",
+                        "A continuous function",
+                        "One endpoint remaining fixed for many iterations"
+                    ],
+                    "answer": "D",
+                    "explanation": "A strongly unbalanced shape can cause endpoint sticking, with small changes in successive estimates."
+                },
+                {
+                    "question": "For a nonconstant linear function and valid bracket, False Position finds the root:",
+                    "options": [
+                        "At the first intercept",
+                        "Only after 100 iterations",
+                        "Only with a derivative",
+                        "Never"
+                    ],
+                    "answer": "A",
+                    "explanation": "The endpoint secant is the function itself, so its x-intercept is the exact root in exact arithmetic."
+                },
+                {
+                    "question": "Which starting interval is valid for x³ − x − 2?",
+                    "options": [
+                        "[2, 3]",
+                        "[3, 5]",
+                        "[1, 2]",
+                        "[−2, −1]"
+                    ],
+                    "answer": "C",
+                    "explanation": "The endpoint values on [1, 2] are −2 and 4; this polynomial is continuous there."
+                }
+            ],
+            "formula_tex": "x_n=a_n-\\frac{f(a_n)(b_n-a_n)}{f(b_n)-f(a_n)}"
+        }
+    ]
+}

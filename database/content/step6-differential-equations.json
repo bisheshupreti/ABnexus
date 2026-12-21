@@ -1,0 +1,1109 @@
+{
+ "methods": [
+  {
+   "key": "euler",
+   "name": "Euler’s Method",
+   "category": "Ordinary Differential Equations",
+   "sort_order": 60,
+   "formula": "yᵢ₊₁ = yᵢ + h f(xᵢ, yᵢ)",
+   "formula_tex": "y_{i+1}=y_i+h\\,f(x_i,y_i)",
+   "theory": "Most differential equations cannot be solved with a formula, but the equation \\(y^{\\prime}=f(x,y)\\) always tells you the slope of the solution at any point. Euler’s method uses that slope to walk along the solution. From the known starting point \\((x_0,y_0)\\), take a short step \\(h\\) along the tangent line to reach the next point, then read the slope there and take another step. The result is a chain of short straight segments that approximates the true curve. It is the simplest numerical method for initial-value problems and the foundation for every other method in this chapter.",
+   "algorithm": [
+    {
+     "title": "State the problem",
+     "explanation": "An equation for the slope together with a starting point.",
+     "math": "y^{\\prime}=f(x,y),\\quad y(x_0)=y_0"
+    },
+    {
+     "title": "Choose the step",
+     "explanation": "Divide the interval into \\(n\\) equal steps.",
+     "math": "h=\\frac{x_n-x_0}{n}"
+    },
+    {
+     "title": "Compute the slope",
+     "explanation": "Evaluate \\(f\\) at the current point.",
+     "math": "k=f(x_i,y_i)"
+    },
+    {
+     "title": "Move along the tangent",
+     "explanation": "Add slope times step to the current height.",
+     "math": "y_{i+1}=y_i+hk"
+    },
+    {
+     "title": "Advance x",
+     "explanation": "Move to the next grid point.",
+     "math": "x_{i+1}=x_i+h"
+    },
+    {
+     "title": "Repeat and compare",
+     "explanation": "Repeat until \\(x_n\\). Halve \\(h\\) and compare the results: the error should fall by about half.",
+     "math": "E\\propto h"
+    }
+   ],
+   "applications": [
+    "Simulate the cooling of a cup of coffee, where the rate of cooling depends on the current temperature.",
+    "Step a population model forward in time when the growth rate depends on the current population."
+   ],
+   "stepwise_explanation": "Imagine driving with your eyes shut but with a speedometer reading that you consult every second. You assume your speed stays constant until the next reading. When the speed changes slowly the guess is fine; when it changes fast you drift off course. That is the behaviour of Euler’s method: it assumes the slope stays constant across each step, so it lags behind a curve that bends, and the errors accumulate as steps are chained.",
+   "convergence": "Each step makes an error of order \\(h^2\\) (local truncation error), and after \\(n\\approx1/h\\) steps the total error is of order \\(h\\). The method is first order: halving \\(h\\) halves the error. For equations with rapidly decaying solutions, large steps can make the numerical solution oscillate or blow up, so \\(h\\) must be small enough.",
+   "lesson_input": {
+    "f": "x+y",
+    "x0": 0,
+    "y0": 1,
+    "xn": 1,
+    "n": 5,
+    "exact": "2*exp(x)-x-1"
+   },
+   "examples": [
+    {
+     "title": "A linear equation",
+     "description": "\\(y^{\\prime}=x+y\\), \\(y(0)=1\\), whose exact solution is \\(2e^x-x-1\\). With 5 steps Euler gives 2.977 against the true 3.437.",
+     "input": {
+      "f": "x+y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 5,
+      "exact": "2*exp(x)-x-1"
+     }
+    },
+    {
+     "title": "Exponential decay toward a line",
+     "description": "\\(y^{\\prime}=-2y+x\\), \\(y(0)=1\\). The solution decays toward a straight line.",
+     "input": {
+      "f": "-2*y+x",
+      "x0": 0,
+      "y0": 1,
+      "xn": 2,
+      "n": 10,
+      "exact": "0.5*x-0.25+1.25*exp(-2*x)"
+     }
+    },
+    {
+     "title": "Logistic growth",
+     "description": "\\(y^{\\prime}=y(1-y)\\), \\(y(0)=0.1\\): growth that levels off at 1.",
+     "input": {
+      "f": "y*(1-y)",
+      "x0": 0,
+      "y0": 0.1,
+      "xn": 3,
+      "n": 12,
+      "exact": "1/(1+9*exp(-x))"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Four steps",
+     "question": "Take four Euler steps for \\(y^{\\prime}=x+y\\), \\(y(0)=1\\) on \\([0,1]\\). Fill in the slope and the new value at each step.",
+     "input": {
+      "f": "x+y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 4,
+      "exact": "2*exp(x)-x-1"
+     }
+    },
+    {
+     "title": "Decay with forcing",
+     "question": "Take four Euler steps for \\(y^{\\prime}=-2y+x\\), \\(y(0)=1\\) on \\([0,1]\\).",
+     "input": {
+      "f": "-2*y+x",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 4,
+      "exact": "0.5*x-0.25+1.25*exp(-2*x)"
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Euler’s method",
+     "description": "Read \\(x_0\\), \\(y_0\\), the final \\(x\\) and the number of steps \\(n\\). Apply Euler’s method to \\(y^{\\prime}=x+y\\) and print the final \\(y\\).",
+     "input": {
+      "f": "x+y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 10,
+      "exact": "2*exp(x)-x-1"
+     }
+    },
+    {
+     "title": "Logistic equation",
+     "description": "Same input format for \\(y^{\\prime}=y(1-y)\\).",
+     "input": {
+      "f": "y*(1-y)",
+      "x0": 0,
+      "y0": 0.1,
+      "xn": 3,
+      "n": 12,
+      "exact": "1/(1+9*exp(-x))"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What does Euler’s method use to move from \\(y_i\\) to \\(y_{i+1}\\)?",
+     "options": [
+      "The tangent line at the current point",
+      "The average of two slopes",
+      "A parabola",
+      "The exact solution"
+     ],
+     "answer": "A",
+     "explanation": "It adds slope times step: \\(y_{i+1}=y_i+hf(x_i,y_i)\\)."
+    },
+    {
+     "question": "For \\(y^{\\prime}=x+y\\), \\(y(0)=1\\) and \\(h=0.2\\), the first Euler step gives \\(y_1=\\)",
+     "options": [
+      "1.2",
+      "1.4",
+      "1.0",
+      "1.24"
+     ],
+     "answer": "A",
+     "explanation": "\\(y_1=1+0.2(0+1)=1.2\\)."
+    },
+    {
+     "question": "What is the order of the global error of Euler’s method?",
+     "options": [
+      "First order, proportional to h",
+      "Second order",
+      "Fourth order",
+      "Zero"
+     ],
+     "answer": "A",
+     "explanation": "Local error is \\(O(h^2)\\), accumulated over \\(1/h\\) steps gives \\(O(h)\\)."
+    },
+    {
+     "question": "If the step size is halved, the global error of Euler’s method falls by about",
+     "options": [
+      "A factor of 2",
+      "A factor of 4",
+      "A factor of 16",
+      "Nothing"
+     ],
+     "answer": "A",
+     "explanation": "First-order convergence: error proportional to h."
+    },
+    {
+     "question": "Euler’s method assumes that within each step the slope is",
+     "options": [
+      "Constant",
+      "Zero",
+      "Increasing",
+      "Equal to the exact slope at the end"
+     ],
+     "answer": "A",
+     "explanation": "It uses the slope at the start of the step for the whole step."
+    },
+    {
+     "question": "Why do errors accumulate in Euler’s method?",
+     "options": [
+      "Each step starts from the previous, already inexact, point",
+      "The slope function is wrong",
+      "The step size changes",
+      "Division by zero"
+     ],
+     "answer": "A",
+     "explanation": "Errors are carried forward and new ones are added at every step."
+    }
+   ]
+  },
+  {
+   "key": "taylor",
+   "name": "Taylor’s Series Method",
+   "category": "Ordinary Differential Equations",
+   "sort_order": 61,
+   "formula": "yᵢ₊₁ = yᵢ + h y′ + h²/2! y″ + …",
+   "formula_tex": "y_{i+1}=y_i+hy_i^{\\prime}+\\frac{h^2}{2!}y_i^{\\prime\\prime}+\\frac{h^3}{3!}y_i^{\\prime\\prime\\prime}+\\cdots",
+   "theory": "Euler’s method is the first two terms of a Taylor series: \\(y(x+h)\\approx y+hy^{\\prime}\\). Taylor’s series method simply keeps more terms. The higher derivatives are not mysterious, because \\(y^{\\prime}=f(x,y)\\) can be differentiated with the chain rule: \\(y^{\\prime\\prime}=f_x+f\\,f_y\\), and differentiating again gives \\(y^{\\prime\\prime\\prime}\\), and so on. Every derivative is then an explicit function of \\(x\\) and \\(y\\), which can be evaluated at each step. The extra terms bend the step to follow the solution’s curvature, so far larger steps are possible for the same accuracy. ABnexus finds the derivatives symbolically, so you only type the original \\(f\\).",
+   "algorithm": [
+    {
+     "title": "Differentiate the equation",
+     "explanation": "Use the chain rule to express each higher derivative in terms of \\(x\\) and \\(y\\).",
+     "math": "y^{\\prime\\prime}=\\frac{\\partial f}{\\partial x}+f\\frac{\\partial f}{\\partial y}"
+    },
+    {
+     "title": "Choose the order",
+     "explanation": "Order \\(m\\) keeps terms through \\(y^{(m)}\\). Order 1 is Euler’s method.",
+     "math": "m=2,3,4"
+    },
+    {
+     "title": "Evaluate the derivatives",
+     "explanation": "Substitute the current point into each derivative.",
+     "math": "y_i^{\\prime},\\,y_i^{\\prime\\prime},\\dots,y_i^{(m)}"
+    },
+    {
+     "title": "Sum the series",
+     "explanation": "Add the terms, each divided by its factorial.",
+     "math": "y_{i+1}=\\sum_{k=0}^{m}\\frac{h^k}{k!}y_i^{(k)}"
+    },
+    {
+     "title": "Advance",
+     "explanation": "Move to the next point and repeat.",
+     "math": "x_{i+1}=x_i+h"
+    },
+    {
+     "title": "Check the order",
+     "explanation": "The local error is the first omitted term, of order \\(h^{m+1}\\).",
+     "math": "E_{\\text{local}}\\approx\\frac{h^{m+1}}{(m+1)!}y^{(m+1)}"
+    }
+   ],
+   "applications": [
+    "Generate a very accurate table of a function that satisfies a differential equation, such as the Bessel functions.",
+    "Start an advanced solver: Taylor steps are used to produce the first few points a multi-step method needs."
+   ],
+   "stepwise_explanation": "A Taylor polynomial hugs the true curve more closely the more terms it has. Euler’s tangent line matches the curve’s value and slope; the second-order Taylor step also matches its curvature, so the path bends the way the solution bends. The price is that you must be able to differentiate \\(f\\), which is easy for a short formula and tedious for a complicated one.",
+   "convergence": "A Taylor method of order \\(m\\) has local error \\(O(h^{m+1})\\) and global error \\(O(h^m)\\). In the lesson example with 5 steps, going from order 2 to order 4 shrinks the final error by a factor of several hundred.",
+   "lesson_input": {
+    "f": "x+y",
+    "x0": 0,
+    "y0": 1,
+    "xn": 1,
+    "n": 5,
+    "exact": "2*exp(x)-x-1",
+    "order": "3"
+   },
+   "examples": [
+    {
+     "title": "A linear equation, order 3",
+     "description": "\\(y^{\\prime}=x+y\\), \\(y(0)=1\\) with only 5 steps already gives 3.4350 against the true 3.4366.",
+     "input": {
+      "f": "x+y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 5,
+      "exact": "2*exp(x)-x-1",
+      "order": "3"
+     }
+    },
+    {
+     "title": "Exponential growth, order 4",
+     "description": "\\(y^{\\prime}=y\\), \\(y(0)=1\\): every derivative is \\(y\\), so the series is the exponential series.",
+     "input": {
+      "f": "y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 4,
+      "exact": "exp(x)",
+      "order": "4"
+     }
+    },
+    {
+     "title": "Decay with forcing, order 2",
+     "description": "\\(y^{\\prime}=-2y+x\\), \\(y(0)=1\\) with second-order Taylor steps.",
+     "input": {
+      "f": "-2*y+x",
+      "x0": 0,
+      "y0": 1,
+      "xn": 2,
+      "n": 10,
+      "exact": "0.5*x-0.25+1.25*exp(-2*x)",
+      "order": "2"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Order 2 steps",
+     "question": "Take four second-order Taylor steps for \\(y^{\\prime}=x+y\\), \\(y(0)=1\\) on \\([0,1]\\). Fill in \\(y^{\\prime}\\), \\(y^{\\prime\\prime}\\) and the new value.",
+     "input": {
+      "f": "x+y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 4,
+      "exact": "2*exp(x)-x-1",
+      "order": "2"
+     }
+    },
+    {
+     "title": "Exponential, order 3",
+     "question": "Take four third-order steps for \\(y^{\\prime}=y\\), \\(y(0)=1\\) on \\([0,1]\\).",
+     "input": {
+      "f": "y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 4,
+      "exact": "exp(x)",
+      "order": "3"
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Third-order Taylor method",
+     "description": "Read \\(x_0\\), \\(y_0\\), the final \\(x\\) and \\(n\\). Use a third-order Taylor step for \\(y^{\\prime}=x+y\\) (so \\(y^{\\prime\\prime}=y^{\\prime\\prime\\prime}=1+x+y\\)) and print the final \\(y\\).",
+     "input": {
+      "f": "x+y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 5,
+      "exact": "2*exp(x)-x-1",
+      "order": "3"
+     }
+    },
+    {
+     "title": "Exponential growth",
+     "description": "Same format for \\(y^{\\prime}=y\\) with a fourth-order step.",
+     "input": {
+      "f": "y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 4,
+      "exact": "exp(x)",
+      "order": "4"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What is a Taylor method of order 1?",
+     "options": [
+      "Euler’s method",
+      "Heun’s method",
+      "RK4",
+      "The trapezoidal rule"
+     ],
+     "answer": "A",
+     "explanation": "Keeping only \\(y+hy^{\\prime}\\) is exactly Euler’s method."
+    },
+    {
+     "question": "For \\(y^{\\prime}=x+y\\), what is \\(y^{\\prime\\prime}\\)?",
+     "options": [
+      "\\(1+x+y\\)",
+      "\\(x+y\\)",
+      "\\(2\\)",
+      "\\(1+y\\)"
+     ],
+     "answer": "A",
+     "explanation": "\\(y^{\\prime\\prime}=1+y^{\\prime}=1+x+y\\)."
+    },
+    {
+     "question": "For \\(y^{\\prime}=y\\), every derivative equals",
+     "options": [
+      "\\(y\\)",
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(y^k\\)"
+     ],
+     "answer": "A",
+     "explanation": "Differentiating \\(y^{\\prime}=y\\) repeatedly always returns \\(y\\)."
+    },
+    {
+     "question": "The global error of an order-\\(m\\) Taylor method is",
+     "options": [
+      "\\(O(h^m)\\)",
+      "\\(O(h)\\) for every \\(m\\)",
+      "\\(O(h^{m+2})\\)",
+      "\\(O(1)\\)"
+     ],
+     "answer": "A",
+     "explanation": "Local error is \\(O(h^{m+1})\\); accumulated it gives \\(O(h^m)\\)."
+    },
+    {
+     "question": "What is the chief practical drawback of Taylor methods?",
+     "options": [
+      "The derivatives of f must be computed",
+      "They cannot reach high accuracy",
+      "They need a second starting value",
+      "They only work for linear equations"
+     ],
+     "answer": "A",
+     "explanation": "Higher derivatives of a complicated \\(f\\) grow rapidly in size."
+    },
+    {
+     "question": "What is the third term of the series with step \\(h\\)?",
+     "options": [
+      "\\(\\frac{h^2}{2}y^{\\prime\\prime}\\)",
+      "\\(h^2y^{\\prime\\prime}\\)",
+      "\\(\\frac{h^3}{6}y^{\\prime\\prime}\\)",
+      "\\(\\frac{h}{2}y^{\\prime\\prime}\\)"
+     ],
+     "answer": "A",
+     "explanation": "Terms are \\(\\frac{h^k}{k!}y^{(k)}\\); for \\(k=2\\) the factor is \\(h^2/2\\)."
+    }
+   ]
+  },
+  {
+   "key": "heun",
+   "name": "Heun’s Method",
+   "category": "Ordinary Differential Equations",
+   "sort_order": 62,
+   "formula": "yᵢ₊₁ = yᵢ + h/2 (k₁ + k₂)",
+   "formula_tex": "y_{i+1}=y_i+\\frac{h}{2}\\left(k_1+k_2\\right)",
+   "theory": "Euler’s method uses the slope at the start of each step, which is the least representative slope of the step when the solution curves. Heun’s method improves on it by averaging two slopes. First it takes an ordinary Euler step to predict where the solution will end up. It then evaluates the slope there, and finally takes a full step using the average of the slope at the start and the slope at the predicted end. This predictor–corrector idea is the trapezoidal rule applied to a differential equation, and it raises the accuracy from first order to second order for the cost of one extra evaluation of \\(f\\) per step.",
+   "algorithm": [
+    {
+     "title": "Compute the first slope",
+     "explanation": "The slope at the start of the step.",
+     "math": "k_1=f(x_i,y_i)"
+    },
+    {
+     "title": "Predict the end point",
+     "explanation": "An Euler step gives a rough guess of the height at \\(x_{i+1}\\).",
+     "math": "y^{*}=y_i+hk_1"
+    },
+    {
+     "title": "Compute the second slope",
+     "explanation": "The slope at the predicted end point.",
+     "math": "k_2=f(x_i+h,\\,y^{*})"
+    },
+    {
+     "title": "Average the slopes",
+     "explanation": "Take the mean of the two slopes.",
+     "math": "\\bar k=\\frac{k_1+k_2}{2}"
+    },
+    {
+     "title": "Take the corrected step",
+     "explanation": "Move along the average slope for the full step.",
+     "math": "y_{i+1}=y_i+h\\bar k"
+    },
+    {
+     "title": "Repeat",
+     "explanation": "Move on and compare with a smaller step: halving \\(h\\) should cut the error by about 4.",
+     "math": "E\\propto h^2"
+    }
+   ],
+   "applications": [
+    "Simulate a pendulum or other physical system when moderate accuracy is needed at low cost.",
+    "Provide the corrector step in predictor–corrector solvers."
+   ],
+   "stepwise_explanation": "The slope at the start of a step underestimates the average slope when the solution is curving upward and overestimates it when curving downward. The slope at the end has the opposite bias. Averaging them cancels most of the bias, just as averaging the two end heights in the trapezoidal rule gives a better area than either alone.",
+   "convergence": "Heun’s method is second order: local error \\(O(h^3)\\), global error \\(O(h^2)\\). Halving the step cuts the final error to about a quarter, compared with a half for Euler’s method.",
+   "lesson_input": {
+    "f": "x+y",
+    "x0": 0,
+    "y0": 1,
+    "xn": 1,
+    "n": 5,
+    "exact": "2*exp(x)-x-1"
+   },
+   "examples": [
+    {
+     "title": "A linear equation",
+     "description": "\\(y^{\\prime}=x+y\\), \\(y(0)=1\\). Five steps already give 3.405; Euler needed many more for that accuracy.",
+     "input": {
+      "f": "x+y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 5,
+      "exact": "2*exp(x)-x-1"
+     }
+    },
+    {
+     "title": "Decay with forcing",
+     "description": "\\(y^{\\prime}=-2y+x\\), \\(y(0)=1\\).",
+     "input": {
+      "f": "-2*y+x",
+      "x0": 0,
+      "y0": 1,
+      "xn": 2,
+      "n": 10,
+      "exact": "0.5*x-0.25+1.25*exp(-2*x)"
+     }
+    },
+    {
+     "title": "Logistic growth",
+     "description": "\\(y^{\\prime}=y(1-y)\\), \\(y(0)=0.1\\).",
+     "input": {
+      "f": "y*(1-y)",
+      "x0": 0,
+      "y0": 0.1,
+      "xn": 3,
+      "n": 12,
+      "exact": "1/(1+9*exp(-x))"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Four Heun steps",
+     "question": "Take four Heun steps for \\(y^{\\prime}=x+y\\), \\(y(0)=1\\) on \\([0,1]\\). Fill in both slopes and the new value.",
+     "input": {
+      "f": "x+y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 4,
+      "exact": "2*exp(x)-x-1"
+     }
+    },
+    {
+     "title": "Decay with forcing",
+     "question": "Take four Heun steps for \\(y^{\\prime}=-2y+x\\), \\(y(0)=1\\) on \\([0,1]\\).",
+     "input": {
+      "f": "-2*y+x",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 4,
+      "exact": "0.5*x-0.25+1.25*exp(-2*x)"
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Heun’s method",
+     "description": "Read \\(x_0\\), \\(y_0\\), the final \\(x\\) and \\(n\\). Apply Heun’s method to \\(y^{\\prime}=x+y\\) and print the final \\(y\\).",
+     "input": {
+      "f": "x+y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 10,
+      "exact": "2*exp(x)-x-1"
+     }
+    },
+    {
+     "title": "Logistic equation",
+     "description": "Same format for \\(y^{\\prime}=y(1-y)\\).",
+     "input": {
+      "f": "y*(1-y)",
+      "x0": 0,
+      "y0": 0.1,
+      "xn": 3,
+      "n": 12,
+      "exact": "1/(1+9*exp(-x))"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What does Heun’s method average?",
+     "options": [
+      "The slopes at the start and the predicted end of the step",
+      "Two Euler results",
+      "The previous two y values",
+      "The slope and the function"
+     ],
+     "answer": "A",
+     "explanation": "It uses \\(\\frac{k_1+k_2}{2}\\)."
+    },
+    {
+     "question": "The global order of Heun’s method is",
+     "options": [
+      "2",
+      "1",
+      "4",
+      "3"
+     ],
+     "answer": "A",
+     "explanation": "It is a second-order method."
+    },
+    {
+     "question": "How many evaluations of \\(f\\) does one Heun step need?",
+     "options": [
+      "2",
+      "1",
+      "4",
+      "3"
+     ],
+     "answer": "A",
+     "explanation": "\\(k_1\\) and \\(k_2\\)."
+    },
+    {
+     "question": "For \\(y^{\\prime}=x+y\\), \\(y(0)=1\\), \\(h=0.2\\), what is \\(y_1\\) by Heun’s method?",
+     "options": [
+      "1.24",
+      "1.2",
+      "1.22",
+      "1.4"
+     ],
+     "answer": "A",
+     "explanation": "\\(k_1=1\\), \\(y^*=1.2\\), \\(k_2=0.2+1.2=1.4\\); \\(y_1=1+0.1(1+1.4)=1.24\\)."
+    },
+    {
+     "question": "Heun’s method is also known as",
+     "options": [
+      "The improved Euler (predictor–corrector) method",
+      "The shooting method",
+      "Simpson’s method",
+      "The secant method"
+     ],
+     "answer": "A",
+     "explanation": "The Euler step is the predictor and the averaging is the corrector."
+    },
+    {
+     "question": "Halving \\(h\\) reduces the global error of Heun’s method by about",
+     "options": [
+      "4",
+      "2",
+      "8",
+      "16"
+     ],
+     "answer": "A",
+     "explanation": "Second order: error proportional to \\(h^2\\)."
+    }
+   ]
+  },
+  {
+   "key": "rk4",
+   "name": "Runge-Kutta Method (RK4)",
+   "category": "Ordinary Differential Equations",
+   "sort_order": 63,
+   "formula": "yᵢ₊₁ = yᵢ + h/6 (k₁ + 2k₂ + 2k₃ + k₄)",
+   "formula_tex": "y_{i+1}=y_i+\\frac{h}{6}\\left(k_1+2k_2+2k_3+k_4\\right)",
+   "theory": "The classical fourth-order Runge–Kutta method is the workhorse of numerical ODE solving. Each step samples the slope four times: at the start, twice at the midpoint (the second estimate refines the first), and at the end. The four slopes are blended with weights \\(1,2,2,1\\) divided by 6, which is Simpson’s rule in disguise. The combination is arranged so that the error terms cancel through \\(h^4\\) without ever differentiating \\(f\\), unlike Taylor methods. The result is a method that is accurate, stable for a wide range of problems and simple to program, and that is why RK4 is the default choice when no special structure is known.",
+   "algorithm": [
+    {
+     "title": "Slope at the start",
+     "explanation": "The same slope Euler uses.",
+     "math": "k_1=f(x_i,y_i)"
+    },
+    {
+     "title": "First midpoint slope",
+     "explanation": "Step half-way with \\(k_1\\) and measure the slope there.",
+     "math": "k_2=f\\left(x_i+\\tfrac h2,\\,y_i+\\tfrac h2k_1\\right)"
+    },
+    {
+     "title": "Second midpoint slope",
+     "explanation": "Step half-way again, now with \\(k_2\\), and measure again.",
+     "math": "k_3=f\\left(x_i+\\tfrac h2,\\,y_i+\\tfrac h2k_2\\right)"
+    },
+    {
+     "title": "Slope at the end",
+     "explanation": "Step the full width with \\(k_3\\) and measure at the end.",
+     "math": "k_4=f(x_i+h,\\,y_i+hk_3)"
+    },
+    {
+     "title": "Blend the slopes",
+     "explanation": "Weights 1, 2, 2, 1 over 6.",
+     "math": "y_{i+1}=y_i+\\frac h6(k_1+2k_2+2k_3+k_4)"
+    },
+    {
+     "title": "Check the order",
+     "explanation": "Halving \\(h\\) should reduce the global error by about 16.",
+     "math": "E\\propto h^4"
+    }
+   ],
+   "applications": [
+    "Simulate orbits, circuits, chemical reactions and population models in science and engineering software.",
+    "Integrate the equations of motion in physics engines and flight simulators."
+   ],
+   "stepwise_explanation": "Each of the four slopes is a different guess at the average slope across the step. The midpoint slopes carry the most weight because the midpoint is the most representative place to measure. If \\(f\\) depends only on \\(x\\) the method collapses to Simpson’s rule for \\(\\int f\\,dx\\), which is why the weights are the same.",
+   "convergence": "RK4 is fourth order: local error \\(O(h^5)\\), global error \\(O(h^4)\\). With 20 steps the example below is accurate to about six digits, compared with one digit for Euler’s method. It costs four evaluations of \\(f\\) per step, but the accuracy gained far outweighs the cost.",
+   "lesson_input": {
+    "f": "x+y",
+    "x0": 0,
+    "y0": 1,
+    "xn": 1,
+    "n": 5,
+    "exact": "2*exp(x)-x-1"
+   },
+   "examples": [
+    {
+     "title": "A linear equation",
+     "description": "\\(y^{\\prime}=x+y\\), \\(y(0)=1\\). Five steps give 3.43650 against the exact 3.43656.",
+     "input": {
+      "f": "x+y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 5,
+      "exact": "2*exp(x)-x-1"
+     }
+    },
+    {
+     "title": "Decay with forcing",
+     "description": "\\(y^{\\prime}=-2y+x\\), \\(y(0)=1\\).",
+     "input": {
+      "f": "-2*y+x",
+      "x0": 0,
+      "y0": 1,
+      "xn": 2,
+      "n": 10,
+      "exact": "0.5*x-0.25+1.25*exp(-2*x)"
+     }
+    },
+    {
+     "title": "Logistic growth",
+     "description": "\\(y^{\\prime}=y(1-y)\\), \\(y(0)=0.1\\). RK4 follows the S-shaped curve very closely.",
+     "input": {
+      "f": "y*(1-y)",
+      "x0": 0,
+      "y0": 0.1,
+      "xn": 3,
+      "n": 12,
+      "exact": "1/(1+9*exp(-x))"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Two RK4 steps",
+     "question": "Take four RK4 steps for \\(y^{\\prime}=x+y\\), \\(y(0)=1\\) on \\([0,1]\\). Fill in the four slopes and the new value of each step.",
+     "input": {
+      "f": "x+y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 4,
+      "exact": "2*exp(x)-x-1"
+     }
+    },
+    {
+     "title": "Growth that levels off",
+     "question": "Take four RK4 steps for \\(y^{\\prime}=y(1-y)\\), \\(y(0)=0.1\\) on \\([0,2]\\).",
+     "input": {
+      "f": "y*(1-y)",
+      "x0": 0,
+      "y0": 0.1,
+      "xn": 2,
+      "n": 4,
+      "exact": "1/(1+9*exp(-x))"
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Fourth-order Runge–Kutta",
+     "description": "Read \\(x_0\\), \\(y_0\\), the final \\(x\\) and \\(n\\). Apply RK4 to \\(y^{\\prime}=x+y\\) and print the final \\(y\\).",
+     "input": {
+      "f": "x+y",
+      "x0": 0,
+      "y0": 1,
+      "xn": 1,
+      "n": 10,
+      "exact": "2*exp(x)-x-1"
+     }
+    },
+    {
+     "title": "Logistic equation",
+     "description": "Same format for \\(y^{\\prime}=y(1-y)\\).",
+     "input": {
+      "f": "y*(1-y)",
+      "x0": 0,
+      "y0": 0.1,
+      "xn": 3,
+      "n": 12,
+      "exact": "1/(1+9*exp(-x))"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "How many slope evaluations does one RK4 step use?",
+     "options": [
+      "4",
+      "2",
+      "1",
+      "3"
+     ],
+     "answer": "A",
+     "explanation": "\\(k_1,k_2,k_3,k_4\\)."
+    },
+    {
+     "question": "What are the weights applied to \\(k_1,k_2,k_3,k_4\\)?",
+     "options": [
+      "\\(\\frac16,\\frac26,\\frac26,\\frac16\\)",
+      "\\(\\frac14\\) each",
+      "\\(\\frac12,\\frac12,0,0\\)",
+      "\\(1,0,0,0\\)"
+     ],
+     "answer": "A",
+     "explanation": "The midpoint slopes count twice."
+    },
+    {
+     "question": "The global order of RK4 is",
+     "options": [
+      "4",
+      "2",
+      "1",
+      "5"
+     ],
+     "answer": "A",
+     "explanation": "The global error is proportional to \\(h^4\\)."
+    },
+    {
+     "question": "Halving the step reduces the RK4 error by about",
+     "options": [
+      "16",
+      "4",
+      "2",
+      "8"
+     ],
+     "answer": "A",
+     "explanation": "\\(2^4=16\\)."
+    },
+    {
+     "question": "If \\(f\\) depends only on \\(x\\), RK4 reduces to",
+     "options": [
+      "Simpson’s rule",
+      "The trapezoidal rule",
+      "Euler’s method",
+      "Newton’s method"
+     ],
+     "answer": "A",
+     "explanation": "The weights \\(\\frac16(1,2,2,1)\\) with a midpoint reproduce Simpson’s rule."
+    },
+    {
+     "question": "What is the main advantage of RK4 over Taylor methods?",
+     "options": [
+      "It needs no derivatives of f",
+      "It uses fewer evaluations",
+      "It is exact",
+      "It works only for linear f"
+     ],
+     "answer": "A",
+     "explanation": "It reaches high order using only evaluations of \\(f\\)."
+    }
+   ]
+  },
+  {
+   "key": "shooting",
+   "name": "Shooting Method",
+   "category": "Ordinary Differential Equations",
+   "sort_order": 64,
+   "formula": "y″ = f(x, y, y′), y(a) = α, y(b) = β",
+   "formula_tex": "y^{\\prime\\prime}=f(x,y,y^{\\prime}),\\quad y(a)=\\alpha,\\;y(b)=\\beta",
+   "theory": "A boundary-value problem fixes the solution at two different points instead of fixing the value and slope at one. That makes it harder, because the standard methods march forward from a known start. The shooting method turns it into a target-practice game. Guess the unknown initial slope \\(y^{\\prime}(a)\\), solve the resulting initial-value problem with RK4 all the way to \\(b\\), and see how far the shot misses the required boundary value \\(y(b)=\\beta\\). Adjust the slope and shoot again. The miss is a function of the slope, so a root finder, here the secant method, finds the slope that makes the miss zero.",
+   "algorithm": [
+    {
+     "title": "Write the equation as a first-order system",
+     "explanation": "Introduce \\(z=y^{\\prime}\\).",
+     "math": "y^{\\prime}=z,\\quad z^{\\prime}=f(x,y,z)"
+    },
+    {
+     "title": "Make two guesses",
+     "explanation": "Choose two different values of the initial slope.",
+     "math": "s_0,\\;s_1"
+    },
+    {
+     "title": "Shoot",
+     "explanation": "Solve the initial-value problem from \\(a\\) to \\(b\\) for each guess, with \\(y(a)=\\alpha\\) and \\(z(a)=s\\).",
+     "math": "y(b;s)"
+    },
+    {
+     "title": "Measure the miss",
+     "explanation": "Compare the endpoint with the target.",
+     "math": "F(s)=y(b;s)-\\beta"
+    },
+    {
+     "title": "Improve the guess",
+     "explanation": "The secant method aims the next shot where the line through the last two misses crosses zero.",
+     "math": "s_{k+1}=s_k-F(s_k)\\frac{s_k-s_{k-1}}{F(s_k)-F(s_{k-1})}"
+    },
+    {
+     "title": "Stop when the shot lands",
+     "explanation": "The last shot is the solution of the boundary-value problem.",
+     "math": "|F(s)|\\le\\tau"
+    }
+   ],
+   "applications": [
+    "Find the shape of a loaded beam or cable, where the displacement is fixed at both supports.",
+    "Compute the temperature profile in a rod whose two ends are held at fixed temperatures."
+   ],
+   "stepwise_explanation": "It is like firing a cannon at a target: the angle is the unknown, each trial shot shows you the miss, and you correct the angle. For a linear equation the miss depends linearly on the angle, so after two shots the secant line is exact and the third shot hits the target; the table shows this. For a nonlinear equation the miss curves and a few more shots are needed.",
+   "convergence": "For linear equations the secant method converges in a single correction. For nonlinear equations it converges superlinearly if the guesses are close to the true slope. The method can fail if trial shots blow up, which happens for solutions that grow very quickly; then the interval or the guesses must be changed. The accuracy is limited by the RK4 step size.",
+   "lesson_input": {
+    "f": "-y",
+    "a": 0,
+    "b": 1.5707963267948966,
+    "ya": 0,
+    "yb": 1,
+    "s0": 0.5,
+    "s1": 2,
+    "tolerance": 1e-10,
+    "max_iterations": 20,
+    "n": 50
+   },
+   "examples": [
+    {
+     "title": "Sine curve",
+     "description": "\\(y^{\\prime\\prime}=-y\\), \\(y(0)=0\\), \\(y(\\pi/2)=1\\). The true solution is \\(\\sin x\\), so the correct slope is 1.",
+     "input": {
+      "f": "-y",
+      "a": 0,
+      "b": 1.5707963267948966,
+      "ya": 0,
+      "yb": 1,
+      "s0": 0.5,
+      "s1": 2,
+      "tolerance": 1e-10,
+      "max_iterations": 20,
+      "n": 50
+     }
+    },
+    {
+     "title": "A cubic",
+     "description": "\\(y^{\\prime\\prime}=6x\\), \\(y(0)=0\\), \\(y(1)=1\\). The solution is \\(x^3\\), so the slope at 0 is 0.",
+     "input": {
+      "f": "6*x",
+      "a": 0,
+      "b": 1,
+      "ya": 0,
+      "yb": 1,
+      "s0": 1,
+      "s1": 3,
+      "tolerance": 1e-10,
+      "max_iterations": 20,
+      "n": 50
+     }
+    },
+    {
+     "title": "Hyperbolic sine",
+     "description": "\\(y^{\\prime\\prime}=y\\), \\(y(0)=0\\), \\(y(1)=\\sinh1\\). The solution is \\(\\sinh x\\), so the slope is 1.",
+     "input": {
+      "f": "y",
+      "a": 0,
+      "b": 1,
+      "ya": 0,
+      "yb": 1.1752011936438014,
+      "s0": 0.5,
+      "s1": 2,
+      "tolerance": 1e-10,
+      "max_iterations": 20,
+      "n": 50
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Shots for the sine curve",
+     "question": "For \\(y^{\\prime\\prime}=-y\\), \\(y(0)=0\\), \\(y(\\pi/2)=1\\), fill in the slope, the value reached at \\(b\\) and the miss of each shot.",
+     "input": {
+      "f": "-y",
+      "a": 0,
+      "b": 1.5707963267948966,
+      "ya": 0,
+      "yb": 1,
+      "s0": 0.5,
+      "s1": 2,
+      "tolerance": 1e-10,
+      "max_iterations": 5,
+      "n": 50
+     }
+    },
+    {
+     "title": "Shots for a cubic",
+     "question": "For \\(y^{\\prime\\prime}=6x\\), \\(y(0)=0\\), \\(y(1)=1\\), fill in the slope, the value reached at \\(b\\) and the miss of each shot.",
+     "input": {
+      "f": "6*x",
+      "a": 0,
+      "b": 1,
+      "ya": 0,
+      "yb": 1,
+      "s0": 1,
+      "s1": 3,
+      "tolerance": 1e-10,
+      "max_iterations": 5,
+      "n": 50
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Find the initial slope",
+     "description": "Read \\(a\\), \\(b\\), \\(y(a)\\), \\(y(b)\\), two slope guesses, a tolerance, the shot limit and the number of RK4 steps. Use the shooting method with the secant update and print the final initial slope.",
+     "input": {
+      "f": "-y",
+      "a": 0,
+      "b": 1.5707963267948966,
+      "ya": 0,
+      "yb": 1,
+      "s0": 0.5,
+      "s1": 2,
+      "tolerance": 1e-10,
+      "max_iterations": 20,
+      "n": 50
+     }
+    },
+    {
+     "title": "Shooting for a cubic",
+     "description": "Same format for \\(y^{\\prime\\prime}=6x\\).",
+     "input": {
+      "f": "6*x",
+      "a": 0,
+      "b": 1,
+      "ya": 0,
+      "yb": 1,
+      "s0": 1,
+      "s1": 3,
+      "tolerance": 1e-10,
+      "max_iterations": 20,
+      "n": 50
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What unknown does the shooting method search for?",
+     "options": [
+      "The initial slope y′(a)",
+      "The step size",
+      "The final x",
+      "The function f"
+     ],
+     "answer": "A",
+     "explanation": "The slope at the left end is what makes a shot hit the right-hand target."
+    },
+    {
+     "question": "How is the boundary-value problem converted?",
+     "options": [
+      "Into initial-value problems that are solved repeatedly",
+      "Into a matrix equation only",
+      "Into an integral",
+      "It cannot be converted"
+     ],
+     "answer": "A",
+     "explanation": "Each trial slope gives an initial-value problem."
+    },
+    {
+     "question": "What does the miss function \\(F(s)\\) measure?",
+     "options": [
+      "\\(y(b;s)-\\beta\\)",
+      "\\(y(a)-\\alpha\\)",
+      "\\(s-\\beta\\)",
+      "\\(y^{\\prime}(b)\\)"
+     ],
+     "answer": "A",
+     "explanation": "It is the difference between the value reached at b and the required value."
+    },
+    {
+     "question": "For a linear boundary-value problem, how many corrections does the secant method need?",
+     "options": [
+      "One, after the two guesses",
+      "Ten",
+      "It never converges",
+      "A different number every time"
+     ],
+     "answer": "A",
+     "explanation": "F is a straight line in s, so the secant line is exact."
+    },
+    {
+     "question": "Which method turns the two-point problem into a root-finding problem in one unknown?",
+     "options": [
+      "Shooting",
+      "Euler",
+      "Simpson",
+      "Lagrange"
+     ],
+     "answer": "A",
+     "explanation": "The unknown initial slope is found by solving \\(F(s)=0\\)."
+    },
+    {
+     "question": "For \\(y^{\\prime\\prime}=-y\\), \\(y(0)=0\\), \\(y(\\pi/2)=1\\), the correct initial slope is",
+     "options": [
+      "1",
+      "0",
+      "2",
+      "−1"
+     ],
+     "answer": "A",
+     "explanation": "The solution is \\(y=\\sin x\\), whose slope at 0 is 1."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "methods": [
+  {
+   "key": "fixed_point",
+   "name": "Fixed-Point Iteration",
+   "category": "Root Finding",
+   "sort_order": 4,
+   "formula": "xₙ₊₁ = g(xₙ)",
+   "formula_tex": "x_{n+1}=g(x_n)",
+   "theory": "Fixed-point iteration solves \\(f(x)=0\\) by rewriting it as \\(x=g(x)\\). A fixed point of \\(g\\) is a number \\(r\\) with \\(g(r)=r\\), and every fixed point is a root of the original equation. Start from a guess \\(x_0\\) and keep applying \\(g\\): each output becomes the next input. When the iteration settles, the value it settles at is the answer. The same equation can be rearranged into many different \\(g\\) functions, and some converge while others run away, so choosing \\(g\\) is the real skill. The method needs no bracket and no derivative of \\(f\\), only a function that is easy to evaluate.",
+   "algorithm": [
+    {
+     "title": "Rewrite the equation",
+     "explanation": "Move terms so that \\(x\\) stands alone on one side. For \\(x^3-x-2=0\\) one choice is \\(x=\\sqrt[3]{x+2}\\).",
+     "math": "f(x)=0\\;\\Longleftrightarrow\\;x=g(x)"
+    },
+    {
+     "title": "Choose a starting value",
+     "explanation": "Pick \\(x_0\\) near the root you expect, inside the region where \\(g\\) is defined.",
+     "math": "x_0"
+    },
+    {
+     "title": "Apply g",
+     "explanation": "Evaluate \\(g\\) at the current estimate to get the next one.",
+     "math": "x_{n}=g(x_{n-1})"
+    },
+    {
+     "title": "Measure the change",
+     "explanation": "Record how far the estimate moved. A shrinking change is the sign you want to see.",
+     "math": "\\varepsilon_n=|x_n-x_{n-1}|"
+    },
+    {
+     "title": "Test for convergence",
+     "explanation": "Stop when the change is small compared with the size of the estimate, or when the iteration limit is reached.",
+     "math": "\\varepsilon_n\\le\\tau\\max(1,|x_n|)"
+    },
+    {
+     "title": "Diagnose a bad choice",
+     "explanation": "If the estimates grow or jump around, check \\(|g^{\\prime}(x)|\\) near the root. It must be below 1, so try a different rearrangement.",
+     "math": "|g^{\\prime}(r)|<1"
+    }
+   ],
+   "applications": [
+    "Solve the implicit equations in a mortgage or annuity formula, where the unknown rate appears on both sides.",
+    "Find the steady state of a population or economic model that is written as \\(x_{t+1}=g(x_t)\\)."
+   ],
+   "stepwise_explanation": "Think of \\(g\\) as a machine. Feed it a number, take the output, feed that back in. A fixed point is a number the machine returns unchanged. On the cobweb diagram, the iteration bounces between the curve \\(y=g(x)\\) and the line \\(y=x\\); it spirals or staircases inward when the curve is flatter than the line at the crossing, and outward when it is steeper.",
+   "convergence": "If \\(g\\) maps an interval into itself and \\(|g^{\\prime}(x)|\\le k<1\\) there, the fixed point is unique and the error shrinks by about \\(|g^{\\prime}(r)|\\) every step. That is linear convergence: slower than Newton–Raphson, but each step is very cheap.",
+   "lesson_input": {
+    "g": "cos(x)",
+    "x0": 0.5,
+    "tolerance": 1e-06,
+    "max_iterations": 100
+   },
+   "examples": [
+    {
+     "title": "Cosine fixed point",
+     "description": "Solve \\(x=\\cos x\\). Press cosine repeatedly on a calculator in radian mode and the display settles at the same number.",
+     "input": {
+      "g": "cos(x)",
+      "x0": 0.5
+     }
+    },
+    {
+     "title": "Cube-root rearrangement",
+     "description": "The equation \\(x^3-x-2=0\\) rewritten as \\(x=\\sqrt[3]{x+2}\\). Compare this with the same root found by bisection.",
+     "input": {
+      "g": "(x+2)^(1/3)",
+      "x0": 1.5
+     }
+    },
+    {
+     "title": "Exponential balance",
+     "description": "Solve \\(e^{-x}=x\\). Here \\(g^{\\prime}\\) is negative, so the estimates alternate on either side of the root.",
+     "input": {
+      "g": "exp(-x)",
+      "x0": 0.5
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Cosine iterates",
+     "question": "Take \\(g(x)=\\cos x\\) and \\(x_0=0.5\\). Fill in the first five rows; use radians.",
+     "input": {
+      "g": "cos(x)",
+      "x0": 0.5
+     }
+    },
+    {
+     "title": "Square-root map",
+     "question": "Take \\(g(x)=\\sqrt{2+x}\\) from \\(x_0=0\\); the iterates climb toward 2.",
+     "input": {
+      "g": "sqrt(2+x)",
+      "x0": 0
+     }
+    },
+    {
+     "title": "Cube-root map",
+     "question": "Take \\(g(x)=\\sqrt[3]{x+2}\\) from \\(x_0=1\\).",
+     "input": {
+      "g": "(x+2)^(1/3)",
+      "x0": 1
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Cosine fixed point",
+     "description": "Read \\(x_0\\), the tolerance and the iteration limit from standard input. Iterate \\(x\\leftarrow\\cos x\\) and print the final estimate.",
+     "input": {
+      "g": "cos(x)",
+      "x0": 0.5,
+      "tolerance": 1e-10,
+      "max_iterations": 200
+     }
+    },
+    {
+     "title": "Cube-root rearrangement",
+     "description": "Iterate \\(x\\leftarrow(x+2)^{1/3}\\) and print the final estimate.",
+     "input": {
+      "g": "(x+2)^(1/3)",
+      "x0": 1.5,
+      "tolerance": 1e-10,
+      "max_iterations": 200
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What does a fixed point of \\(g\\) satisfy?",
+     "options": [
+      "\\(g(r)=0\\)",
+      "\\(g(r)=r\\)",
+      "\\(g^{\\prime}(r)=0\\)",
+      "\\(g(r)=1\\)"
+     ],
+     "answer": "B",
+     "explanation": "A fixed point is a value the function returns unchanged: \\(g(r)=r\\)."
+    },
+    {
+     "question": "Which condition near the root guarantees that fixed-point iteration converges?",
+     "options": [
+      "\\(|g^{\\prime}(x)|>1\\)",
+      "\\(g^{\\prime}(x)=0\\) everywhere",
+      "\\(|g^{\\prime}(x)|<1\\)",
+      "\\(g(x)>x\\)"
+     ],
+     "answer": "C",
+     "explanation": "When \\(|g^{\\prime}|<1\\) near the fixed point, each step multiplies the error by a factor below 1."
+    },
+    {
+     "question": "How is \\(x^2-x-1=0\\) turned into a fixed-point problem?",
+     "options": [
+      "Choose \\(x=x^2-1\\) or \\(x=1+\\frac{1}{x}\\); both are valid rearrangements",
+      "Only \\(x=x^2-1\\) is allowed",
+      "Square both sides",
+      "Divide by \\(x\\) and set the result to 0"
+     ],
+     "answer": "A",
+     "explanation": "Any algebraically equivalent form \\(x=g(x)\\) works; they differ in whether the iteration converges."
+    },
+    {
+     "question": "The estimates grow without bound. What is the most likely cause?",
+     "options": [
+      "The tolerance is too small",
+      "\\(|g^{\\prime}(x)|\\ge 1\\) near the root",
+      "The starting value is an integer",
+      "The function is continuous"
+     ],
+     "answer": "B",
+     "explanation": "If \\(|g^{\\prime}|\\ge1\\), the iteration moves away from the fixed point, so choose another rearrangement."
+    },
+    {
+     "question": "What is the order of convergence of fixed-point iteration when \\(0<|g^{\\prime}(r)|<1\\)?",
+     "options": [
+      "Linear",
+      "Quadratic",
+      "Cubic",
+      "Sublinear in every case"
+     ],
+     "answer": "A",
+     "explanation": "The error is multiplied by about \\(|g^{\\prime}(r)|\\) each step, which is linear convergence."
+    },
+    {
+     "question": "On a cobweb diagram, where does the iteration path reach the fixed point?",
+     "options": [
+      "Where \\(y=g(x)\\) crosses the x-axis",
+      "Where \\(y=g(x)\\) meets the line \\(y=x\\)",
+      "At the largest value of \\(g\\)",
+      "At \\(x_0\\)"
+     ],
+     "answer": "B",
+     "explanation": "A fixed point has \\(g(r)=r\\), which is the crossing of the curve with the line \\(y=x\\)."
+    }
+   ]
+  }
+ ]
+}

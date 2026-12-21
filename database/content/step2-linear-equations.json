@@ -1,0 +1,1148 @@
+{
+ "methods": [
+  {
+   "key": "gauss",
+   "name": "Gauss Elimination",
+   "category": "Linear Equations",
+   "sort_order": 10,
+   "formula": "A x = b  →  U x = c",
+   "formula_tex": "Ax=b\\;\\longrightarrow\\;Ux=c",
+   "theory": "Gauss elimination solves a system of linear equations \\(Ax=b\\) in two phases. Forward elimination uses row operations to clear every entry below the diagonal, leaving an upper-triangular system \\(Ux=c\\). Back substitution then solves the last equation, which has a single unknown, and works upward. Row operations never change the solution, so the triangular system has the same answer as the original. Real implementations swap rows to put the largest available entry in the pivot position, which is called partial pivoting; without it a tiny or zero pivot can destroy accuracy or stop the method altogether.",
+   "algorithm": [
+    {
+     "title": "Write the augmented matrix",
+     "explanation": "Place \\(b\\) beside \\(A\\) so that every row operation is applied to both together.",
+     "math": "[A\\mid b]"
+    },
+    {
+     "title": "Choose the pivot",
+     "explanation": "Look down the current column and bring the largest entry to the diagonal by swapping rows. A pivot of zero means you must swap.",
+     "math": "|a_{pk}|=\\max_{i\\ge k}|a_{ik}|"
+    },
+    {
+     "title": "Find the multipliers",
+     "explanation": "Divide each entry below the pivot by the pivot.",
+     "math": "m_{ik}=\\frac{a_{ik}}{a_{kk}}"
+    },
+    {
+     "title": "Eliminate",
+     "explanation": "Subtract the multiple of the pivot row from each lower row. The entries under the pivot become zero.",
+     "math": "R_i\\leftarrow R_i-m_{ik}R_k"
+    },
+    {
+     "title": "Repeat for each column",
+     "explanation": "Move to the next diagonal position and repeat until the matrix is upper triangular.",
+     "math": "k=1,\\dots,n-1"
+    },
+    {
+     "title": "Substitute backwards",
+     "explanation": "Solve the last row, then use it in the row above, and so on up to the first row.",
+     "math": "x_i=\\frac{c_i-\\sum_{j>i}u_{ij}x_j}{u_{ii}}"
+    }
+   ],
+   "applications": [
+    "Compute the currents in an electrical network from Kirchhoff’s laws, which give one linear equation per loop.",
+    "Balance forces in a structural truss, where each joint contributes equations for the unknown member forces."
+   ],
+   "stepwise_explanation": "Elimination is the systematic version of what you do by hand with two equations: scale one, subtract it from the other, and one unknown disappears. Doing it column by column turns a tangle of \\(n\\) equations into a staircase where each step reveals exactly one more unknown. The multipliers are the scale factors, and the determinant of \\(A\\) falls out as the product of the pivots (with a sign change for every row swap).",
+   "convergence": "Elimination takes about \\(\\frac{2}{3}n^3\\) operations, so doubling the system size makes it roughly eight times slower. A pivot that is zero, or very small compared with its neighbours, signals a singular or ill-conditioned matrix.",
+   "lesson_input": {
+    "A": "2 1 -1\n-3 -1 2\n-2 1 2",
+    "b": "8 -11 -3",
+    "pivoting": "partial"
+   },
+   "examples": [
+    {
+     "title": "Three equations, three unknowns",
+     "description": "The classic system whose solution is \\(x=2,\\;y=3,\\;z=-1\\). Watch each column being cleared.",
+     "input": {
+      "A": "2 1 -1\n-3 -1 2\n-2 1 2",
+      "b": "8 -11 -3",
+      "pivoting": "partial"
+     }
+    },
+    {
+     "title": "A zero in the first pivot",
+     "description": "The first diagonal entry is zero, so the method must swap rows before it can eliminate. The solution is \\((1,2,3)\\).",
+     "input": {
+      "A": "0 2 1\n1 1 1\n2 1 -1",
+      "b": "7 6 1",
+      "pivoting": "partial"
+     }
+    },
+    {
+     "title": "Four unknowns",
+     "description": "A diagonally dominant \\(4\\times4\\) system with solution \\((1,-1,2,0)\\).",
+     "input": {
+      "A": "4 1 -1 2\n1 5 2 -1\n2 -1 6 1\n1 2 1 7",
+      "b": "1 0 15 1",
+      "pivoting": "partial"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Classic 3×3",
+     "question": "Solve the system with partial pivoting. Enter each pivot, the first multiplier of each stage, and the solution.",
+     "input": {
+      "A": "2 1 -1\n-3 -1 2\n-2 1 2",
+      "b": "8 -11 -3",
+      "pivoting": "partial"
+     }
+    },
+    {
+     "title": "Pivot required",
+     "question": "The first entry is zero, so rows are swapped. Enter the pivots and the solution.",
+     "input": {
+      "A": "0 2 1\n1 1 1\n2 1 -1",
+      "b": "7 6 1",
+      "pivoting": "partial"
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Solve a 3×3 system",
+     "description": "Read \\(n\\), then \\(n\\) rows of \\(A\\), then \\(b\\) from standard input. Print the solution on one line, separated by spaces.",
+     "input": {
+      "A": "2 1 -1\n-3 -1 2\n-2 1 2",
+      "b": "8 -11 -3",
+      "pivoting": "partial"
+     }
+    },
+    {
+     "title": "Solve a 4×4 system",
+     "description": "Same input format with \\(n=4\\).",
+     "input": {
+      "A": "4 1 -1 2\n1 5 2 -1\n2 -1 6 1\n1 2 1 7",
+      "b": "1 0 15 1",
+      "pivoting": "partial"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What is the result of the forward-elimination phase?",
+     "options": [
+      "A diagonal matrix",
+      "An upper-triangular matrix",
+      "The inverse of A",
+      "A lower-triangular matrix"
+     ],
+     "answer": "B",
+     "explanation": "Forward elimination clears everything below the diagonal, leaving an upper-triangular system."
+    },
+    {
+     "question": "Why is partial pivoting used?",
+     "options": [
+      "It makes the system smaller",
+      "It avoids zero or tiny pivots that cause large rounding errors",
+      "It makes the solution unique",
+      "It removes the need for back substitution"
+     ],
+     "answer": "B",
+     "explanation": "Choosing the largest available entry as pivot keeps the multipliers small and the arithmetic stable."
+    },
+    {
+     "question": "In \\(R_3\\leftarrow R_3-m\\,R_1\\), what is \\(m\\) when \\(a_{11}=2\\) and \\(a_{31}=-6\\)?",
+     "options": [
+      "\\(-3\\)",
+      "\\(3\\)",
+      "\\(-\\frac{1}{3}\\)",
+      "\\(12\\)"
+     ],
+     "answer": "A",
+     "explanation": "The multiplier is \\(a_{31}/a_{11}=-6/2=-3\\)."
+    },
+    {
+     "question": "A zero pivot appears and no row below can replace it. What does this indicate?",
+     "options": [
+      "The method needs more iterations",
+      "The matrix is singular",
+      "The right-hand side is zero",
+      "The system has a unique solution"
+     ],
+     "answer": "B",
+     "explanation": "If every candidate pivot in the column is zero, the rows are dependent and \\(A\\) is singular."
+    },
+    {
+     "question": "Which expression gives \\(\\det A\\) after elimination without any row swaps?",
+     "options": [
+      "The sum of the pivots",
+      "The last pivot only",
+      "The product of the pivots",
+      "The product of the multipliers"
+     ],
+     "answer": "C",
+     "explanation": "Row replacement does not change the determinant, and a triangular matrix has determinant equal to the product of its diagonal."
+    },
+    {
+     "question": "How does the cost of Gauss elimination grow with the number of equations \\(n\\)?",
+     "options": [
+      "Proportional to \\(n\\)",
+      "Proportional to \\(n^2\\)",
+      "Proportional to \\(n^3\\)",
+      "Exponentially"
+     ],
+     "answer": "C",
+     "explanation": "The elimination triple loop costs on the order of \\(n^3\\) operations."
+    }
+   ]
+  },
+  {
+   "key": "gauss_jordan",
+   "name": "Gauss-Jordan Elimination",
+   "category": "Linear Equations",
+   "sort_order": 11,
+   "formula": "[A | b]  →  [I | x]",
+   "formula_tex": "[A\\mid b]\\;\\longrightarrow\\;[I\\mid x]",
+   "theory": "Gauss-Jordan elimination takes Gauss elimination one stage further. At each pivot it scales the pivot row so the pivot becomes 1, then clears the entire column, above the pivot as well as below. When the last column has been processed the left block is the identity matrix and the right-hand column is the solution itself, so no back substitution is needed. It does about 50 percent more arithmetic than Gauss elimination, which is why plain solving rarely uses it, but it is the natural way to compute a matrix inverse and to see exactly why a system has one, none or infinitely many solutions.",
+   "algorithm": [
+    {
+     "title": "Form the augmented matrix",
+     "explanation": "Attach \\(b\\) to the right of \\(A\\).",
+     "math": "[A\\mid b]"
+    },
+    {
+     "title": "Pick and swap the pivot",
+     "explanation": "Bring the largest entry in the column to the diagonal. A zero pivot cannot be used.",
+     "math": "|a_{pk}|=\\max_{i\\ge k}|a_{ik}|"
+    },
+    {
+     "title": "Normalise the pivot row",
+     "explanation": "Divide the whole row by the pivot so that it becomes 1.",
+     "math": "R_k\\leftarrow\\frac{R_k}{a_{kk}}"
+    },
+    {
+     "title": "Clear the column",
+     "explanation": "Subtract the right multiple of the pivot row from every other row, above and below.",
+     "math": "R_i\\leftarrow R_i-a_{ik}R_k\\;\\;(i\\ne k)"
+    },
+    {
+     "title": "Move along the diagonal",
+     "explanation": "Repeat for each column in turn.",
+     "math": "k=1,\\dots,n"
+    },
+    {
+     "title": "Read the solution",
+     "explanation": "The right-hand column now holds the unknowns.",
+     "math": "[I\\mid x]"
+    }
+   ],
+   "applications": [
+    "Compute the inverse of a transformation matrix in computer graphics by reducing \\([A\\mid I]\\) to \\([I\\mid A^{-1}]\\).",
+    "Decide whether a set of chemical balance equations has a unique answer by looking at the fully reduced form."
+   ],
+   "stepwise_explanation": "Every column ends up with a single 1 and zeros elsewhere, so each row says directly what its unknown equals. That tidy final form is called reduced row echelon form. If a row turns into all zeros on the left but not on the right, the system has no solution; if a row is all zeros on both sides, a free variable exists and there are infinitely many solutions.",
+   "convergence": "The operation count is about \\(n^3\\), roughly 1.5 times that of Gauss elimination. A pivot that is zero after pivoting means the matrix is singular, and the method reports that rather than dividing by zero.",
+   "lesson_input": {
+    "A": "2 1 -1\n-3 -1 2\n-2 1 2",
+    "b": "8 -11 -3",
+    "pivoting": "partial"
+   },
+   "examples": [
+    {
+     "title": "Three equations, three unknowns",
+     "description": "The classic system with solution \\((2,3,-1)\\). Each step produces one unit column.",
+     "input": {
+      "A": "2 1 -1\n-3 -1 2\n-2 1 2",
+      "b": "8 -11 -3",
+      "pivoting": "partial"
+     }
+    },
+    {
+     "title": "Whole-number solution",
+     "description": "A system built from the solution \\((1,2,3)\\).",
+     "input": {
+      "A": "1 1 1\n2 3 1\n1 -1 2",
+      "b": "6 11 5",
+      "pivoting": "partial"
+     }
+    },
+    {
+     "title": "Four unknowns",
+     "description": "Diagonally dominant \\(4\\times4\\) system with solution \\((1,-1,2,0)\\).",
+     "input": {
+      "A": "4 1 -1 2\n1 5 2 -1\n2 -1 6 1\n1 2 1 7",
+      "b": "1 0 15 1",
+      "pivoting": "partial"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Classic 3×3",
+     "question": "Reduce the system and enter each pivot (before it is scaled to 1) and the solution.",
+     "input": {
+      "A": "2 1 -1\n-3 -1 2\n-2 1 2",
+      "b": "8 -11 -3",
+      "pivoting": "partial"
+     }
+    },
+    {
+     "title": "Whole-number solution",
+     "question": "Enter each pivot and the solution.",
+     "input": {
+      "A": "1 1 1\n2 3 1\n1 -1 2",
+      "b": "6 11 5",
+      "pivoting": "partial"
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Solve a 3×3 system",
+     "description": "Read \\(n\\), then the rows of \\(A\\), then \\(b\\). Reduce \\([A\\mid b]\\) to \\([I\\mid x]\\) and print \\(x\\).",
+     "input": {
+      "A": "1 1 1\n2 3 1\n1 -1 2",
+      "b": "6 11 5",
+      "pivoting": "partial"
+     }
+    },
+    {
+     "title": "Solve a 4×4 system",
+     "description": "Same format with \\(n=4\\).",
+     "input": {
+      "A": "4 1 -1 2\n1 5 2 -1\n2 -1 6 1\n1 2 1 7",
+      "b": "1 0 15 1",
+      "pivoting": "partial"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What does the left block of \\([A\\mid b]\\) become at the end of Gauss-Jordan elimination?",
+     "options": [
+      "An upper-triangular matrix",
+      "The identity matrix",
+      "A zero matrix",
+      "The transpose of A"
+     ],
+     "answer": "B",
+     "explanation": "Every column is reduced to a unit column, which assembles the identity matrix."
+    },
+    {
+     "question": "How does Gauss-Jordan differ from Gauss elimination?",
+     "options": [
+      "It clears entries above the pivot as well, so no back substitution is needed",
+      "It uses an iterative formula",
+      "It only works for 2×2 systems",
+      "It never needs pivoting"
+     ],
+     "answer": "A",
+     "explanation": "Clearing the full column leaves the solution in the last column directly."
+    },
+    {
+     "question": "What is the first step on a pivot row with pivot 4?",
+     "options": [
+      "Add 4 to every entry",
+      "Divide the row by 4",
+      "Multiply the row by 4",
+      "Swap with the last row"
+     ],
+     "answer": "B",
+     "explanation": "Dividing by the pivot makes the diagonal entry equal to 1."
+    },
+    {
+     "question": "Reducing \\([A\\mid I]\\) to \\([I\\mid B]\\) produces which matrix \\(B\\)?",
+     "options": [
+      "\\(A^T\\)",
+      "\\(A^2\\)",
+      "\\(A^{-1}\\)",
+      "\\(\\det A\\)"
+     ],
+     "answer": "C",
+     "explanation": "The same row operations that turn \\(A\\) into \\(I\\) turn \\(I\\) into \\(A^{-1}\\)."
+    },
+    {
+     "question": "During reduction a row becomes \\([0\\;0\\;0\\mid 5]\\). What does this mean?",
+     "options": [
+      "The solution is x = 5",
+      "The system is inconsistent and has no solution",
+      "The system has infinitely many solutions",
+      "A calculation error must have occurred"
+     ],
+     "answer": "B",
+     "explanation": "It states \\(0=5\\), which is impossible."
+    },
+    {
+     "question": "Compared with Gauss elimination, the arithmetic cost of Gauss-Jordan is",
+     "options": [
+      "About the same, with no difference",
+      "Much lower",
+      "About 50 percent higher",
+      "Exponentially higher"
+     ],
+     "answer": "C",
+     "explanation": "Clearing above the pivot as well adds roughly half again as many operations."
+    }
+   ]
+  },
+  {
+   "key": "lu",
+   "name": "LU Decomposition",
+   "category": "Linear Equations",
+   "sort_order": 12,
+   "formula": "PA = LU",
+   "formula_tex": "PA=LU",
+   "theory": "LU decomposition factors a square matrix into a lower-triangular matrix \\(L\\) with ones on its diagonal and an upper-triangular matrix \\(U\\), so that \\(PA=LU\\), where \\(P\\) records any row swaps. The factorisation is exactly Gauss elimination with the multipliers saved: \\(U\\) is the triangular result and \\(L\\) stores the multipliers. Once the factors exist, solving \\(Ax=b\\) takes two cheap triangular solves, \\(Ly=Pb\\) forwards and \\(Ux=y\\) backwards. That is the main advantage: factor once, then solve for as many right-hand sides as you like at only about \\(n^2\\) operations each.",
+   "algorithm": [
+    {
+     "title": "Choose the pivot",
+     "explanation": "With partial pivoting, bring the largest entry in the column to the diagonal and record the swap in \\(P\\).",
+     "math": "P"
+    },
+    {
+     "title": "Compute the multipliers",
+     "explanation": "Divide each entry below the pivot by the pivot. These numbers fill the column of \\(L\\).",
+     "math": "l_{ik}=\\frac{u_{ik}}{u_{kk}}"
+    },
+    {
+     "title": "Eliminate",
+     "explanation": "Subtract the multiple of the pivot row from the rows below to build \\(U\\).",
+     "math": "u_{ij}\\leftarrow u_{ij}-l_{ik}u_{kj}"
+    },
+    {
+     "title": "Assemble the factors",
+     "explanation": "Put ones on the diagonal of \\(L\\). Check that \\(LU\\) reproduces \\(PA\\).",
+     "math": "PA=LU"
+    },
+    {
+     "title": "Forward substitution",
+     "explanation": "Solve the lower-triangular system for \\(y\\), starting from the first row.",
+     "math": "y_i=(Pb)_i-\\sum_{j<i}l_{ij}y_j"
+    },
+    {
+     "title": "Backward substitution",
+     "explanation": "Solve the upper-triangular system for \\(x\\), starting from the last row.",
+     "math": "x_i=\\frac{y_i-\\sum_{j>i}u_{ij}x_j}{u_{ii}}"
+    }
+   ],
+   "applications": [
+    "Re-solve the same structural model for many load cases, reusing one factorisation of the stiffness matrix.",
+    "Compute determinants and inverses efficiently, since \\(\\det A\\) is the product of the diagonal of \\(U\\) up to sign."
+   ],
+   "stepwise_explanation": "Think of elimination as a recipe and LU as the recipe written down. Because the multipliers are stored in \\(L\\), nothing is thrown away. Changing only the right-hand side \\(b\\) does not require repeating the elimination, you just run the two triangular solves again. The check block shows \\(LU\\) next to \\(PA\\) so you can see that the factors really do rebuild the matrix.",
+   "convergence": "Factoring costs about \\(\\frac{2}{3}n^3\\) operations; each extra right-hand side costs about \\(2n^2\\). Partial pivoting keeps the multipliers at most 1 in size, which makes the factorisation stable in practice.",
+   "lesson_input": {
+    "A": "2 1 -1\n-3 -1 2\n-2 1 2",
+    "b": "8 -11 -3",
+    "pivoting": "partial"
+   },
+   "examples": [
+    {
+     "title": "Three equations, three unknowns",
+     "description": "Factor the classic system and solve it with the two triangular solves. The solution is \\((2,3,-1)\\).",
+     "input": {
+      "A": "2 1 -1\n-3 -1 2\n-2 1 2",
+      "b": "8 -11 -3",
+      "pivoting": "partial"
+     }
+    },
+    {
+     "title": "A zero in the first pivot",
+     "description": "The first pivot is zero, so \\(P\\) is not the identity matrix. Solution \\((1,2,3)\\).",
+     "input": {
+      "A": "0 2 1\n1 1 1\n2 1 -1",
+      "b": "7 6 1",
+      "pivoting": "partial"
+     }
+    },
+    {
+     "title": "Four unknowns",
+     "description": "Factor a \\(4\\times4\\) system with solution \\((1,-1,2,0)\\).",
+     "input": {
+      "A": "4 1 -1 2\n1 5 2 -1\n2 -1 6 1\n1 2 1 7",
+      "b": "1 0 15 1",
+      "pivoting": "partial"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Classic 3×3",
+     "question": "Enter the multipliers \\(l_{n,n-1}\\), the diagonal of \\(U\\), the forward-substitution values \\(y\\) and the solution.",
+     "input": {
+      "A": "2 1 -1\n-3 -1 2\n-2 1 2",
+      "b": "8 -11 -3",
+      "pivoting": "partial"
+     }
+    },
+    {
+     "title": "Whole-number solution",
+     "question": "Enter \\(l\\), \\(u\\), \\(y\\) and \\(x\\) for this system.",
+     "input": {
+      "A": "1 1 1\n2 3 1\n1 -1 2",
+      "b": "6 11 5",
+      "pivoting": "partial"
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Solve with LU",
+     "description": "Read \\(n\\), the rows of \\(A\\), then \\(b\\). Factor \\(PA=LU\\), solve both triangular systems and print \\(x\\).",
+     "input": {
+      "A": "2 1 -1\n-3 -1 2\n-2 1 2",
+      "b": "8 -11 -3",
+      "pivoting": "partial"
+     }
+    },
+    {
+     "title": "Solve a 4×4 system",
+     "description": "Same format with \\(n=4\\).",
+     "input": {
+      "A": "4 1 -1 2\n1 5 2 -1\n2 -1 6 1\n1 2 1 7",
+      "b": "1 0 15 1",
+      "pivoting": "partial"
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What is stored in the lower-triangular matrix \\(L\\)?",
+     "options": [
+      "The pivots",
+      "The multipliers used during elimination",
+      "The right-hand side",
+      "The eigenvalues"
+     ],
+     "answer": "B",
+     "explanation": "Each entry below the diagonal of \\(L\\) is the multiplier used to clear that position."
+    },
+    {
+     "question": "What does \\(P\\) represent in \\(PA=LU\\)?",
+     "options": [
+      "A scaling factor",
+      "The row swaps made by pivoting",
+      "The pivot values",
+      "The inverse of A"
+     ],
+     "answer": "B",
+     "explanation": "\\(P\\) is a permutation matrix that records the row interchanges."
+    },
+    {
+     "question": "Once \\(A\\) is factored, how is \\(Ax=b\\) solved?",
+     "options": [
+      "Solve \\(Ly=Pb\\) forwards, then \\(Ux=y\\) backwards",
+      "Solve \\(Ux=b\\) then \\(Ly=x\\)",
+      "Invert \\(L\\) and \\(U\\) separately",
+      "Iterate until convergence"
+     ],
+     "answer": "A",
+     "explanation": "Two triangular systems replace the original, each solved by simple substitution."
+    },
+    {
+     "question": "Why is LU preferred when many right-hand sides share one matrix?",
+     "options": [
+      "It is iterative",
+      "The factorisation is done once and reused",
+      "It needs no pivoting",
+      "It avoids all rounding error"
+     ],
+     "answer": "B",
+     "explanation": "Only the cheap triangular solves are repeated for each new \\(b\\)."
+    },
+    {
+     "question": "The diagonal of \\(L\\) in Doolittle’s form contains",
+     "options": [
+      "The pivots",
+      "Zeros",
+      "Ones",
+      "The multipliers"
+     ],
+     "answer": "C",
+     "explanation": "Doolittle’s factorisation fixes \\(L\\) to have a unit diagonal."
+    },
+    {
+     "question": "If \\(U\\) has diagonal entries 2, 3 and 4 and no rows were swapped, then \\(\\det A\\) is",
+     "options": [
+      "9",
+      "24",
+      "1",
+      "2"
+     ],
+     "answer": "B",
+     "explanation": "The determinant is the product of the diagonal of \\(U\\): \\(2\\cdot3\\cdot4=24\\)."
+    }
+   ]
+  },
+  {
+   "key": "jacobi",
+   "name": "Jacobi Iteration",
+   "category": "Linear Equations",
+   "sort_order": 13,
+   "formula": "xᵢ⁽ᵏ⁺¹⁾ = (bᵢ − Σ aᵢⱼ xⱼ⁽ᵏ⁾) / aᵢᵢ",
+   "formula_tex": "x_i^{(k+1)}=\\frac{1}{a_{ii}}\\left(b_i-\\sum_{j\\ne i}a_{ij}x_j^{(k)}\\right)",
+   "theory": "Jacobi iteration solves \\(Ax=b\\) by improvement instead of elimination. Solve the \\(i\\)th equation for \\(x_i\\), plug in the current estimates of all the other unknowns, and you get a better value for \\(x_i\\). Doing this for every equation at once, using only the previous pass, gives the next estimate of the whole vector. Repeating the pass drives the estimate toward the solution. Iterative methods shine on large sparse systems, where elimination would fill the matrix with nonzeros, because each pass only needs the original entries and a few multiplications.",
+   "algorithm": [
+    {
+     "title": "Check the diagonal",
+     "explanation": "Every \\(a_{ii}\\) must be nonzero. Diagonal dominance, where each diagonal entry outweighs the rest of its row, guarantees convergence.",
+     "math": "|a_{ii}|>\\sum_{j\\ne i}|a_{ij}|"
+    },
+    {
+     "title": "Start with a guess",
+     "explanation": "Any vector works; zeros are common.",
+     "math": "x^{(0)}"
+    },
+    {
+     "title": "Solve each equation for its unknown",
+     "explanation": "Compute every new component from the previous estimate only.",
+     "math": "x_i^{(k+1)}=\\frac{1}{a_{ii}}\\left(b_i-\\sum_{j\\ne i}a_{ij}x_j^{(k)}\\right)"
+    },
+    {
+     "title": "Measure the change",
+     "explanation": "Use the largest absolute difference between the two estimates.",
+     "math": "\\varepsilon=\\max_i|x_i^{(k+1)}-x_i^{(k)}|"
+    },
+    {
+     "title": "Test for convergence",
+     "explanation": "Stop when the change is small relative to the size of the estimate.",
+     "math": "\\varepsilon\\le\\tau\\max(1,\\|x\\|_\\infty)"
+    },
+    {
+     "title": "Repeat or give up",
+     "explanation": "Otherwise start another pass. If the values grow, the matrix probably is not suitable and a direct method should be used.",
+     "math": "k\\leftarrow k+1"
+    }
+   ],
+   "applications": [
+    "Solve the huge sparse systems that come from discretising heat flow or electrostatics on a grid.",
+    "Compute steady-state voltages in a large resistor network."
+   ],
+   "stepwise_explanation": "Imagine every unknown polling its neighbours and adjusting itself to satisfy its own equation. In Jacobi all unknowns adjust simultaneously, based on the old values, which also means the updates are independent and can be done in parallel. Each pass shrinks the error if the matrix is diagonally dominant; the error plot shows that shrinkage as a straight line on a log axis.",
+   "convergence": "Strict diagonal dominance is sufficient for convergence from any starting guess. The method may also converge without it, but then the spectral radius of the iteration matrix decides, and there is no quick row test.",
+   "lesson_input": {
+    "A": "10 -1 2 0\n-1 11 -1 3\n2 -1 10 -1\n0 3 -1 8",
+    "b": "6 25 -11 15",
+    "x0": "0 0 0 0",
+    "tolerance": 1e-06,
+    "max_iterations": 100
+   },
+   "examples": [
+    {
+     "title": "Four unknowns, diagonally dominant",
+     "description": "The solution is \\((1,2,-1,1)\\). Watch the error shrink at a steady rate.",
+     "input": {
+      "A": "10 -1 2 0\n-1 11 -1 3\n2 -1 10 -1\n0 3 -1 8",
+      "b": "6 25 -11 15",
+      "x0": "0 0 0 0"
+     }
+    },
+    {
+     "title": "Tridiagonal system",
+     "description": "A \\(3\\times3\\) tridiagonal matrix with solution \\((1,2,3)\\).",
+     "input": {
+      "A": "4 -1 0\n-1 4 -1\n0 -1 4",
+      "b": "2 4 10",
+      "x0": "0 0 0"
+     }
+    },
+    {
+     "title": "Symmetric 3×3",
+     "description": "Solution \\((1,1,1)\\).",
+     "input": {
+      "A": "5 1 1\n1 6 2\n1 2 7",
+      "b": "7 9 10",
+      "x0": "0 0 0"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Tridiagonal 3×3",
+     "question": "Start from \\((0,0,0)\\) and fill the first five passes.",
+     "input": {
+      "A": "4 -1 0\n-1 4 -1\n0 -1 4",
+      "b": "2 4 10",
+      "x0": "0 0 0"
+     }
+    },
+    {
+     "title": "Symmetric 3×3",
+     "question": "Start from \\((0,0,0)\\) and fill the first five passes.",
+     "input": {
+      "A": "5 1 1\n1 6 2\n1 2 7",
+      "b": "7 9 10",
+      "x0": "0 0 0"
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Solve a 3×3 system",
+     "description": "Read \\(n\\), the tolerance and the limit, then \\(A\\), \\(b\\) and the starting guess. Iterate until the stopping test passes and print \\(x\\).",
+     "input": {
+      "A": "4 -1 0\n-1 4 -1\n0 -1 4",
+      "b": "2 4 10",
+      "x0": "0 0 0",
+      "tolerance": 1e-10,
+      "max_iterations": 200
+     }
+    },
+    {
+     "title": "Solve a 4×4 system",
+     "description": "Same format with \\(n=4\\).",
+     "input": {
+      "A": "10 -1 2 0\n-1 11 -1 3\n2 -1 10 -1\n0 3 -1 8",
+      "b": "6 25 -11 15",
+      "x0": "0 0 0 0",
+      "tolerance": 1e-10,
+      "max_iterations": 200
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What does Jacobi use to compute the new value of \\(x_i\\)?",
+     "options": [
+      "Only the previous iteration’s values",
+      "Newly computed values from the same pass",
+      "The exact solution",
+      "Only the right-hand side"
+     ],
+     "answer": "A",
+     "explanation": "Jacobi updates every unknown from the previous estimate, so the order of the equations does not matter."
+    },
+    {
+     "question": "Which property of \\(A\\) guarantees convergence of Jacobi?",
+     "options": [
+      "Symmetry",
+      "Strict diagonal dominance",
+      "A zero determinant",
+      "All entries positive"
+     ],
+     "answer": "B",
+     "explanation": "If every diagonal entry is larger in magnitude than the sum of the other entries in its row, Jacobi converges."
+    },
+    {
+     "question": "Which matrix is certain to cause trouble for Jacobi?",
+     "options": [
+      "One with a zero on the diagonal",
+      "One with a large diagonal",
+      "A diagonal matrix",
+      "A symmetric matrix"
+     ],
+     "answer": "A",
+     "explanation": "Dividing by \\(a_{ii}=0\\) is impossible, so the equations must be reordered first."
+    },
+    {
+     "question": "The estimates grow larger each pass. What does this suggest?",
+     "options": [
+      "The tolerance is too large",
+      "The iteration is diverging",
+      "The solution is zero",
+      "The method has converged"
+     ],
+     "answer": "B",
+     "explanation": "Growing values indicate that the iteration matrix has a spectral radius above 1."
+    },
+    {
+     "question": "One Jacobi pass on \\(2x+y=5\\), \\(x+3y=10\\) from \\((0,0)\\) gives",
+     "options": [
+      "\\((2.5,\\;3.333)\\)",
+      "\\((5,\\;10)\\)",
+      "\\((0,\\;0)\\)",
+      "\\((1,\\;1)\\)"
+     ],
+     "answer": "A",
+     "explanation": "\\(x=\\frac{5-0}{2}=2.5\\) and \\(y=\\frac{10-0}{3}\\approx3.333\\)."
+    },
+    {
+     "question": "Why do iterative methods suit very large sparse systems?",
+     "options": [
+      "They never need a starting guess",
+      "Each pass uses only the original sparse entries and creates no fill-in",
+      "They give exact answers",
+      "They need no tolerance"
+     ],
+     "answer": "B",
+     "explanation": "Elimination fills zeros with nonzeros, while iteration leaves the matrix untouched."
+    }
+   ]
+  },
+  {
+   "key": "gauss_seidel",
+   "name": "Gauss-Seidel Iterative Method",
+   "category": "Linear Equations",
+   "sort_order": 14,
+   "formula": "xᵢ⁽ᵏ⁺¹⁾ uses the newest values",
+   "formula_tex": "x_i^{(k+1)}=\\frac{1}{a_{ii}}\\left(b_i-\\sum_{j<i}a_{ij}x_j^{(k+1)}-\\sum_{j>i}a_{ij}x_j^{(k)}\\right)",
+   "theory": "Gauss-Seidel is Jacobi with one sensible improvement: as soon as a new value of \\(x_i\\) is computed, it is used immediately for the equations that follow in the same pass. Unknowns that come earlier in the pass are already updated, so later unknowns see better information. For many systems this roughly doubles the speed of convergence compared with Jacobi, and it also needs only one copy of the vector. The price is that the result depends on the order of the equations, and the updates are no longer independent.",
+   "algorithm": [
+    {
+     "title": "Check the diagonal",
+     "explanation": "Every \\(a_{ii}\\) must be nonzero; strict diagonal dominance guarantees convergence.",
+     "math": "|a_{ii}|>\\sum_{j\\ne i}|a_{ij}|"
+    },
+    {
+     "title": "Start with a guess",
+     "explanation": "Choose any starting vector.",
+     "math": "x^{(0)}"
+    },
+    {
+     "title": "Update in order",
+     "explanation": "Sweep from the first unknown to the last. Use new values for earlier unknowns and old values for later ones.",
+     "math": "x_i^{(k+1)}=\\frac{1}{a_{ii}}\\left(b_i-\\sum_{j<i}a_{ij}x_j^{(k+1)}-\\sum_{j>i}a_{ij}x_j^{(k)}\\right)"
+    },
+    {
+     "title": "Measure the change",
+     "explanation": "Take the largest absolute difference over the pass.",
+     "math": "\\varepsilon=\\max_i|x_i^{(k+1)}-x_i^{(k)}|"
+    },
+    {
+     "title": "Test for convergence",
+     "explanation": "Stop when the change is small relative to the estimate.",
+     "math": "\\varepsilon\\le\\tau\\max(1,\\|x\\|_\\infty)"
+    },
+    {
+     "title": "Repeat",
+     "explanation": "Run another sweep until the test passes or the limit is reached.",
+     "math": "k\\leftarrow k+1"
+    }
+   ],
+   "applications": [
+    "Relax the pressure field in a computational fluid dynamics solver, where each cell is updated from its neighbours.",
+    "Solve the Laplace equation on a grid, which is the idea behind the finite-difference heat and potential problems."
+   ],
+   "stepwise_explanation": "In Jacobi every unknown waits for the old values. In Gauss-Seidel each one grabs the freshest numbers available, which is why it usually needs about half as many passes. The iteration table below looks the same as Jacobi’s, but compare the pass counts for the same system in the Solver: Gauss-Seidel reaches the tolerance sooner.",
+   "convergence": "Strict diagonal dominance, or a symmetric positive-definite matrix, guarantees convergence. When both methods converge, Gauss-Seidel typically converges faster than Jacobi.",
+   "lesson_input": {
+    "A": "10 -1 2 0\n-1 11 -1 3\n2 -1 10 -1\n0 3 -1 8",
+    "b": "6 25 -11 15",
+    "x0": "0 0 0 0",
+    "tolerance": 1e-06,
+    "max_iterations": 100
+   },
+   "examples": [
+    {
+     "title": "Four unknowns, diagonally dominant",
+     "description": "The same system as the Jacobi lesson. Compare how many passes each method needs.",
+     "input": {
+      "A": "10 -1 2 0\n-1 11 -1 3\n2 -1 10 -1\n0 3 -1 8",
+      "b": "6 25 -11 15",
+      "x0": "0 0 0 0"
+     }
+    },
+    {
+     "title": "Tridiagonal system",
+     "description": "A \\(3\\times3\\) tridiagonal matrix with solution \\((1,2,3)\\).",
+     "input": {
+      "A": "4 -1 0\n-1 4 -1\n0 -1 4",
+      "b": "2 4 10",
+      "x0": "0 0 0"
+     }
+    },
+    {
+     "title": "Symmetric 3×3",
+     "description": "Solution \\((1,1,1)\\).",
+     "input": {
+      "A": "5 1 1\n1 6 2\n1 2 7",
+      "b": "7 9 10",
+      "x0": "0 0 0"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Tridiagonal 3×3",
+     "question": "Start from \\((0,0,0)\\) and fill the first five sweeps.",
+     "input": {
+      "A": "4 -1 0\n-1 4 -1\n0 -1 4",
+      "b": "2 4 10",
+      "x0": "0 0 0"
+     }
+    },
+    {
+     "title": "Symmetric 3×3",
+     "question": "Start from \\((0,0,0)\\) and fill the first five sweeps.",
+     "input": {
+      "A": "5 1 1\n1 6 2\n1 2 7",
+      "b": "7 9 10",
+      "x0": "0 0 0"
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Solve a 3×3 system",
+     "description": "Read \\(n\\), the tolerance and the limit, then \\(A\\), \\(b\\) and the starting guess. Sweep until the stopping test passes and print \\(x\\).",
+     "input": {
+      "A": "4 -1 0\n-1 4 -1\n0 -1 4",
+      "b": "2 4 10",
+      "x0": "0 0 0",
+      "tolerance": 1e-10,
+      "max_iterations": 200
+     }
+    },
+    {
+     "title": "Solve a 4×4 system",
+     "description": "Same format with \\(n=4\\).",
+     "input": {
+      "A": "10 -1 2 0\n-1 11 -1 3\n2 -1 10 -1\n0 3 -1 8",
+      "b": "6 25 -11 15",
+      "x0": "0 0 0 0",
+      "tolerance": 1e-10,
+      "max_iterations": 200
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What is the main difference from Jacobi?",
+     "options": [
+      "Gauss-Seidel uses new values as soon as they are computed",
+      "Gauss-Seidel uses elimination",
+      "Gauss-Seidel needs no starting guess",
+      "Gauss-Seidel updates only one unknown"
+     ],
+     "answer": "A",
+     "explanation": "Within a pass, updated components feed straight into later equations."
+    },
+    {
+     "question": "For a system where both converge, which is usually faster?",
+     "options": [
+      "Jacobi",
+      "Gauss-Seidel",
+      "They always take identical passes",
+      "Neither converges"
+     ],
+     "answer": "B",
+     "explanation": "Using fresher information typically gives Gauss-Seidel about twice the convergence speed."
+    },
+    {
+     "question": "Does the order of the equations affect Gauss-Seidel?",
+     "options": [
+      "No, never",
+      "Yes, because earlier updates feed later ones",
+      "Only for 2×2 systems",
+      "Only when b = 0"
+     ],
+     "answer": "B",
+     "explanation": "The sweep order decides which values are already updated, so reordering can change the result of each pass."
+    },
+    {
+     "question": "Which condition is sufficient for Gauss-Seidel to converge?",
+     "options": [
+      "A is symmetric and all entries positive",
+      "A is strictly diagonally dominant",
+      "The determinant is 1",
+      "b has no zero entries"
+     ],
+     "answer": "B",
+     "explanation": "Strict diagonal dominance guarantees convergence from any starting guess."
+    },
+    {
+     "question": "In \\(x_2^{(k+1)}\\), which values of \\(x_1\\) and \\(x_3\\) are used?",
+     "options": [
+      "\\(x_1^{(k+1)}\\) and \\(x_3^{(k)}\\)",
+      "\\(x_1^{(k)}\\) and \\(x_3^{(k)}\\)",
+      "\\(x_1^{(k+1)}\\) and \\(x_3^{(k+1)}\\)",
+      "\\(x_1^{(k)}\\) and \\(x_3^{(k+1)}\\)"
+     ],
+     "answer": "A",
+     "explanation": "\\(x_1\\) has already been updated in this pass; \\(x_3\\) has not."
+    },
+    {
+     "question": "A zero on the diagonal of \\(A\\) means",
+     "options": [
+      "The method converges faster",
+      "The equations must be reordered before iterating",
+      "The solution is zero",
+      "The matrix is diagonal"
+     ],
+     "answer": "B",
+     "explanation": "Every update divides by \\(a_{ii}\\), so a zero must be moved off the diagonal."
+    }
+   ]
+  },
+  {
+   "key": "power",
+   "name": "Power Method",
+   "category": "Linear Equations",
+   "sort_order": 15,
+   "formula": "x⁽ᵏ⁾ = A x⁽ᵏ⁻¹⁾ / λₖ",
+   "formula_tex": "x^{(k)}=\\frac{A\\,x^{(k-1)}}{\\lambda_k}",
+   "theory": "The power method finds the eigenvalue of largest magnitude, the dominant eigenvalue, and its eigenvector. Multiply any starting vector by \\(A\\) again and again. Components along the dominant eigenvector grow fastest, so the direction of the vector rotates toward that eigenvector. To stop the numbers from blowing up, each product is divided by its largest component, and that component is the running estimate of the eigenvalue. The method uses only matrix-vector products, which makes it attractive for large sparse matrices where computing all eigenvalues would be impossible.",
+   "algorithm": [
+    {
+     "title": "Choose a starting vector",
+     "explanation": "Any nonzero vector will do, as long as it has some component along the dominant eigenvector. Ones are a common choice.",
+     "math": "x^{(0)}\\ne0"
+    },
+    {
+     "title": "Multiply by A",
+     "explanation": "Form the product with the matrix.",
+     "math": "y^{(k)}=A\\,x^{(k-1)}"
+    },
+    {
+     "title": "Find the scale",
+     "explanation": "The component of largest magnitude is the eigenvalue estimate.",
+     "math": "\\lambda_k=y^{(k)}_m,\\quad |y_m|=\\max_i|y_i|"
+    },
+    {
+     "title": "Normalise",
+     "explanation": "Divide by the scale so the largest component of the vector is 1.",
+     "math": "x^{(k)}=\\frac{y^{(k)}}{\\lambda_k}"
+    },
+    {
+     "title": "Test for convergence",
+     "explanation": "Stop when successive eigenvalue estimates, and the vectors, agree to within the tolerance.",
+     "math": "|\\lambda_k-\\lambda_{k-1}|\\le\\tau\\max(1,|\\lambda_k|)"
+    },
+    {
+     "title": "Verify",
+     "explanation": "Check the residual \\(\\|Av-\\lambda v\\|\\) to confirm the pair really is an eigenpair.",
+     "math": "\\|Av-\\lambda v\\|_\\infty\\approx0"
+    }
+   ],
+   "applications": [
+    "Rank web pages: Google’s original PageRank is the dominant eigenvector of the link matrix.",
+    "Find the fundamental vibration frequency of a structure, which corresponds to its largest eigenvalue in the right formulation."
+   ],
+   "stepwise_explanation": "Write the starting vector as a mix of eigenvectors. Each multiplication by \\(A\\) scales the mix by the eigenvalues, so the term with the biggest eigenvalue pulls ahead of all the others. After enough steps it is all you can see. The ratio of the second-largest to the largest eigenvalue sets the pace: the closer they are in size, the slower the convergence.",
+   "convergence": "Convergence is linear with rate \\(|\\lambda_2/\\lambda_1|\\). It requires a unique dominant eigenvalue; if \\(\\lambda\\) and \\(-\\lambda\\) tie in size, the iterates oscillate and never settle.",
+   "lesson_input": {
+    "A": "2 -1 0\n-1 2 -1\n0 -1 2",
+    "x0": "1 1 1",
+    "tolerance": 1e-06,
+    "max_iterations": 100
+   },
+   "examples": [
+    {
+     "title": "Tridiagonal matrix",
+     "description": "Its eigenvalues are \\(2+\\sqrt2\\), \\(2\\) and \\(2-\\sqrt2\\), so the method finds \\(\\lambda\\approx3.41421\\).",
+     "input": {
+      "A": "2 -1 0\n-1 2 -1\n0 -1 2",
+      "x0": "1 1 1"
+     }
+    },
+    {
+     "title": "A 2×2 matrix",
+     "description": "Eigenvalues are 5 and 2; the ratio \\(0.4\\) makes convergence fast.",
+     "input": {
+      "A": "4 1\n2 3",
+      "x0": "1 1"
+     }
+    },
+    {
+     "title": "Symmetric 3×3",
+     "description": "Eigenvalues are 8, 2 and 2, so the dominant one is 8 and it is well separated.",
+     "input": {
+      "A": "6 -2 2\n-2 3 -1\n2 -1 3",
+      "x0": "1 1 1"
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "title": "A 2×2 matrix",
+     "question": "Start from \\((1,1)\\). Enter \\(\\lambda_n\\), the normalised vector and the change for the first five iterations.",
+     "input": {
+      "A": "4 1\n2 3",
+      "x0": "1 1"
+     }
+    },
+    {
+     "title": "Tridiagonal matrix",
+     "question": "Start from \\((1,1,1)\\) and fill the first five iterations.",
+     "input": {
+      "A": "2 -1 0\n-1 2 -1\n0 -1 2",
+      "x0": "1 1 1"
+     }
+    }
+   ],
+   "code_problems": [
+    {
+     "title": "Dominant eigenvalue of a 3×3",
+     "description": "Read \\(n\\), the tolerance and the limit, then \\(A\\) and the starting vector. Print the dominant eigenvalue estimate.",
+     "input": {
+      "A": "2 -1 0\n-1 2 -1\n0 -1 2",
+      "x0": "1 1 1",
+      "tolerance": 1e-10,
+      "max_iterations": 200
+     }
+    },
+    {
+     "title": "Dominant eigenvalue of a 2×2",
+     "description": "Same format with \\(n=2\\).",
+     "input": {
+      "A": "4 1\n2 3",
+      "x0": "1 1",
+      "tolerance": 1e-10,
+      "max_iterations": 200
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "What does the power method compute?",
+     "options": [
+      "All eigenvalues of A",
+      "The eigenvalue of largest magnitude and its eigenvector",
+      "The determinant",
+      "The inverse of A"
+     ],
+     "answer": "B",
+     "explanation": "Repeated multiplication emphasises the dominant eigenvector."
+    },
+    {
+     "question": "Why is the vector divided by its largest component each step?",
+     "options": [
+      "To make A symmetric",
+      "To keep the numbers from overflowing and read off the eigenvalue",
+      "To change the eigenvalue",
+      "To speed up multiplication"
+     ],
+     "answer": "B",
+     "explanation": "Scaling controls growth, and the scale factor converges to \\(\\lambda\\)."
+    },
+    {
+     "question": "The rate of convergence is governed by",
+     "options": [
+      "\\(|\\lambda_2/\\lambda_1|\\)",
+      "\\(\\lambda_1+\\lambda_2\\)",
+      "The size of the matrix only",
+      "The determinant"
+     ],
+     "answer": "A",
+     "explanation": "The smaller this ratio, the faster the non-dominant components fade."
+    },
+    {
+     "question": "The eigenvalues are 5 and \\(-5\\). What happens?",
+     "options": [
+      "Fast convergence to 5",
+      "Convergence to −5",
+      "The iterates oscillate and do not converge",
+      "The method finds 0"
+     ],
+     "answer": "C",
+     "explanation": "Two eigenvalues of equal magnitude mean there is no unique dominant one."
+    },
+    {
+     "question": "What happens if the starting vector is orthogonal to the dominant eigenvector?",
+     "options": [
+      "It converges faster",
+      "In exact arithmetic it converges to a different eigenpair",
+      "It diverges to infinity at once",
+      "It finds the determinant"
+     ],
+     "answer": "B",
+     "explanation": "The dominant component is never excited; rounding errors usually bring it back eventually."
+    },
+    {
+     "question": "For \\(A=\\begin{pmatrix}2&0\\\\0&1\\end{pmatrix}\\) and \\(x^{(0)}=(1,1)\\), the first eigenvalue estimate is",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "0.5"
+     ],
+     "answer": "B",
+     "explanation": "\\(Ax^{(0)}=(2,1)\\); its largest component is 2."
+    }
+   ]
+  }
+ ]
+}
